@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPO Emprèn · 3 versions polides</title>
+<meta name="claude:search" content="Comparador de captures de l'eina IPO Emprèn: el disseny actual i tres versions polides (Net, Suau i Contrast) de les pantalles de Seguiment, Revisió i inici de l'alumnat. Es tria la versió i la pantalla amb botons i es veu la captura.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#15161a;--mut:#5d6170;--line:#e4e5ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2458e6;outline-offset:2px}
+.hd{max-width:1240px;margin:0 auto;padding:26px 20px 6px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0 0 6px}
+.hd p{margin:0;color:var(--mut);max-width:70ch}
+.bar{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid var(--line)}
+.bar div{max-width:1240px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.bar button:hover{border-color:#b9bcc6}
+.bar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.bar i{width:1px;height:28px;background:var(--line);margin:0 4px}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 60px}
+.txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 28px;color:var(--mut);font-size:15px;margin-bottom:14px}
+.txt b{color:var(--ink)}.txt p{margin:0}
+.txt ul{margin:0;padding-left:18px}
+@media(max-width:760px){.txt{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f6f6f7}
+figure img{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--mut);margin-top:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd">
+  <h1>El disseny d'ara, polit de tres maneres</h1>
+  <p>La mateixa web, amb la mateixa estructura i el mateix menú. Només canvien els acabats. Tria una versió i una pantalla. Les captures són del grup d'exemple.</p>
+</header>
+<nav class="bar" aria-label="Versió i pantalla"><div id="bar"></div></nav>
+<main>
+  <section class="txt" id="txt"></section>
+  <figure><img id="img" alt="" width="1440" height="1000"></figure>
+  <p class="cap">Truc: canvia de versió amb les fletxes ← → del teclat per comparar-les ràpid.</p>
+</main>
+<script>
+{
+const V = [
+  ['cur', 'Actual', '<b>El disseny d\'ara</b>, sense cap canvi, per comparar.', ''],
+  ['net', '1 · Net', '<b>Més net i tranquil.</b> Fons blanc en lloc del beix, vores fines i sense ombres. El menú lateral queda gris clar i l\'apartat on ets, en blanc.', '<ul><li>A Revisió, el bàner de l\'equip és més baix.</li><li>Els 4 quadres de colors (enviats, en edició…) passen a ser una fila d\'etiquetes petites.</li><li>Les 4 xifres del Seguiment queden en una sola franja.</li></ul>'],
+  ['suau', '2 · Suau', '<b>Suau i arrodonit</b>, amb l\'estil que t\'agrada: blanc pur, cantonades molt rodones, vores gairebé invisibles i ombres molt suaus.', '<ul><li>Les xifres del Seguiment, en colors pastel amb un halo al darrere.</li><li>Els filtres de Revisió, dins d\'una píndola gris.</li><li>També inclou els retocs de la versió 1 (bàner més baix i etiquetes petites).</li></ul>'],
+  ['contrast', '3 · Contrast', '<b>Més contrast.</b> El menú lateral passa a negre i l\'apartat on ets queda marcat en taronja. El contingut queda blanc i nítid.', '<ul><li>El bàner de l\'equip a Revisió, en negre.</li><li>Cantonades més petites i línies més definides.</li><li>També inclou els retocs de la versió 1.</li></ul>']
+];
+const P = [['seguiment', 'Seguiment'], ['revisio', 'Revisió'], ['alumne', 'Alumne']];
+let v = 'net', p = 'revisio';
+const draw = () => {
+  document.getElementById('bar').innerHTML = V.map(([k, l]) => `<button data-v="${k}" aria-pressed="${k === v}">${l}</button>`).join('') + '<i></i>' + P.map(([k, l]) => `<button data-p="${k}" aria-pressed="${k === p}">${l}</button>`).join('');
+  const x = V.find(a => a[0] === v);
+  document.getElementById('txt').innerHTML = `<p>${x[2]}</p><div>${x[3]}</div>`;
+  const im = document.getElementById('img'); im.src = `${v}-${p}.jpg`; im.alt = `Pantalla ${P.find(a => a[0] === p)[1]} · versió ${x[1]}`;
+};
+document.getElementById('bar').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v) v = b.dataset.v; if (b.dataset.p) p = b.dataset.p; draw(); });
+addEventListener('keydown', e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const i = V.findIndex(a => a[0] === v); v = V[(i + (e.key === 'ArrowRight' ? 1 : V.length - 1)) % V.length][0]; draw(); });
+draw();
+}
+</script>
+</body>
+</html>

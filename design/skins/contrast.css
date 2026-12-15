@@ -1,0 +1,23 @@
+/* Versió 3 · Contrast: menú fosc, contingut blanc, taronja més present */
+:root{--sk-r:12px;--sk-card:#fff;--sk-line:#E4E3DF;--page:#F6F6F4;--line:#E4E3DF}
+body{background:#F6F6F4!important}
+body.has-rail .ttabs,.side{background:#17181B!important;border-right-color:#17181B!important}
+body.has-rail .ttabs *,.side .rbrand{color:#D9DAE0}
+.rbrand{color:#fff!important}
+.ttabs button{color:#B9BBC3!important}.ttabs button:hover{background:#23252A!important;color:#fff!important}
+.ttabs button[aria-selected="true"]{background:#F5A00F!important;color:#1A1203!important}
+.ttabs button[aria-selected="true"] *{color:#1A1203!important}
+#tbRole .rseg,.side .role .rseg{background:#23252A!important;border-color:#2E3036!important}
+#tbRole .rseg button,.side .role .rseg button{color:#C9CBD2!important}
+#tbRole .rseg button[aria-pressed="true"],.side .role .rseg button[aria-pressed="true"]{background:#fff!important;color:#17181B!important}
+:is(.grpbar,.stm,.list,.stat,.iprog,.istats,.gcard,.sheet,.rtab,.rcard,.rnav,.slist,.snums){border-color:#E4E3DF!important;border-radius:12px!important;box-shadow:none!important}
+.tbanner.big{border-radius:14px!important;background:#17181B!important}
+.rsum-i{border-radius:8px!important}
+.rtab.on{border-color:#F5A00F!important;box-shadow:0 0 0 1.5px #F5A00F!important}
+.rfilters button.on{background:#17181B!important;color:#fff!important;border-radius:8px!important}
+.rview{background:#23252A!important;border-color:#2E3036!important}
+.rview button{color:#C9CBD2!important}.rview button svg{color:inherit!important}
+.rview button[aria-pressed="true"]{background:#fff!important;color:#17181B!important}
+.side :is(a,b,span,p,div,label,li,h2,h3):not([aria-pressed="true"]):not([aria-pressed="true"] *){color:#D9DAE0!important}
+.side select{background:#23252A!important;color:#fff!important;border-color:#2E3036!important}
+.side .rbrand,.side .rbrand *{color:#fff!important;background:transparent!important}

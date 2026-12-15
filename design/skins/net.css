@@ -1,0 +1,11 @@
+/* Versió 1 · Net: fons blanc, vores fines, sense ombres */
+:root{--sk-r:14px;--sk-card:#fff;--sk-line:#ECEAE6;--page:#FFFFFF;--line:#ECEAE6;--soft:#F6F5F3}
+body{background:#fff!important}
+body.has-rail .ttabs,.side{background:#FAFAF9!important}
+:is(.grpbar,.stm,.list,.stat,.iprog,.istats,.gcard,.sheet,.rtab,.rcard,.rnav,.slist){box-shadow:none!important;border-color:#ECEAE6!important;border-radius:14px!important}
+.ttabs button[aria-selected="true"]{background:#fff!important;box-shadow:0 0 0 1px #ECEAE6!important}
+.tbanner.big{border-radius:16px!important}
+.rsum-i{border-radius:999px!important;background:#F6F5F3!important}
+.rtab{border-radius:12px!important}.rtab.on{box-shadow:0 0 0 1.5px #1A1A1A!important;border-color:transparent!important}
+.rfilters{background:transparent!important;border-bottom:1px solid #ECEAE6;border-radius:0!important;padding-bottom:8px}
+.rfilters button.on{background:#1A1A1A!important;color:#fff!important;border-radius:999px!important}

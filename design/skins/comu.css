@@ -1,0 +1,14 @@
+/* Retocs comuns a les 3 versions polides: mateixa estructura, menys soroll */
+/* Revisió: el bàner de l'equip, més baix */
+.tbanner.big{padding:20px 26px!important;min-height:0!important;gap:20px}
+.tbanner.big img{width:64px!important;height:64px!important}
+.tbanner.big .tb-n{font-size:32px!important;line-height:1.1!important}
+/* Revisió: els 4 recomptes passen a ser una fila d'etiquetes petites */
+.rsum{display:flex!important;flex-wrap:wrap;gap:8px!important;grid-template-columns:none!important}
+.rsum-i{display:flex!important;align-items:baseline;gap:8px;padding:8px 14px!important;min-height:0!important;flex:0 0 auto!important;width:auto!important}
+.rsum-i b{font-size:18px!important;line-height:1!important}
+.rsum-i span{font-size:14px!important}
+/* Seguiment: les 4 xifres en una sola tira amb separadors */
+.snums{gap:0!important;border-radius:var(--sk-r);overflow:hidden;background:var(--sk-card);border:1px solid var(--sk-line)}
+.snums div{border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}
+.snums div+div{border-left:1px solid var(--sk-line)!important}

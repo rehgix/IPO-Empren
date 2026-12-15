@@ -1,0 +1,16 @@
+/* Versió 2 · Suau: blanc pur, molt arrodonit, vores finíssimes, ombra difusa i números pastel amb halo */
+:root{--sk-r:24px;--sk-card:#fff;--sk-line:rgba(226,232,240,.7);--page:#FFFFFF;--line:rgba(226,232,240,.7);--soft:#F7F8FA}
+body{background:#fff!important}
+body.has-rail .ttabs,.side{background:#fff!important;border-right-color:rgba(226,232,240,.7)!important}
+:is(.grpbar,.stm,.list,.stat,.iprog,.istats,.gcard,.sheet,.rtab,.rcard,.rnav,.slist,.snums){border-color:rgba(226,232,240,.7)!important;border-radius:24px!important;box-shadow:0 8px 30px rgba(0,0,0,.04)!important}
+.ttabs button{border-radius:14px!important}
+.ttabs button[aria-selected="true"]{background:#FFF4E2!important}
+.snums b{display:inline-block!important;width:fit-content!important;position:relative;isolation:isolate;color:#E9A23B!important}
+.snums b::before{content:"";position:absolute;inset:-12px -16px;border-radius:50%;background:radial-gradient(closest-side,rgba(245,160,15,.18),transparent);z-index:-1}
+.snums div:nth-child(2) b{color:#7DA4EA!important}.snums div:nth-child(2) b::before{background:radial-gradient(closest-side,rgba(90,140,240,.18),transparent)}
+.snums div:nth-child(3) b{color:#5DBB86!important}.snums div:nth-child(3) b::before{background:radial-gradient(closest-side,rgba(60,180,110,.18),transparent)}
+.tbanner.big{border-radius:28px!important}
+.rsum-i{border-radius:16px!important;border:0!important}
+.rtab{border-radius:18px!important}
+.rfilters{border-radius:999px!important;background:#F7F8FA!important;padding:4px!important}
+.rfilters button{border-radius:999px!important}.rfilters button.on{background:#fff!important;box-shadow:0 2px 8px rgba(0,0,0,.06)!important}
