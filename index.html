@@ -1888,6 +1888,34 @@ html.dark .grpbar .gb-t{background:var(--bg)}
 .qgridw{position:relative}
 .qgridw::after{content:"";position:absolute;top:14px;bottom:14px;right:16px;width:28px;pointer-events:none;background:linear-gradient(to left,rgba(20,16,10,.10),transparent);border-radius:0 10px 10px 0;opacity:0;transition:opacity var(--t-fast)}
 .qgridw.qmore::after{opacity:1}
+
+/* Activitats (professorat) */
+.ac-intro{margin:4px 0 16px}
+.ac-filt{display:flex;width:max-content;max-width:100%;gap:4px;padding:4px;border-radius:999px;background:var(--soft);margin-bottom:18px}
+.ac-filt button{border:0;background:none;font:600 13px var(--font);color:var(--ink-2);padding:7px 16px;border-radius:999px;cursor:pointer}
+.ac-filt button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ac-list{display:grid;gap:16px}
+.ac-card{background:#fff;border:1px solid rgba(226,232,240,.6);border-radius:24px;padding:22px 24px;box-shadow:0 8px 30px rgba(0,0,0,.04);display:grid;gap:16px}
+.ac-card header{display:flex;align-items:flex-start;gap:14px}
+.ac-card header>div{flex:1;min-width:0}
+.ac-card h3{margin:0;font-size:17px;line-height:1.3;color:var(--ink)}
+.ac-card header p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.ac-code{flex:none;min-width:52px;text-align:center;font:700 14px var(--font);padding:8px 10px;border-radius:14px;background:#EEF2FF;color:#3730A3}
+.ac-card[data-ra="RA5"] .ac-code{background:#F3E8FF;color:#6B21A8}
+.ac-tag{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--ink-2)}
+.ac-card b{display:block;font-size:13px;color:var(--ink);margin-bottom:6px}
+.ac-sec ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ac-sec li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 12px;border-radius:14px;background:#F8FAFC;font-size:14px}
+.ac-st{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}
+.ac-st.open{background:#DCFCE7;color:#166534}.ac-st.closed{background:#F1F5F9;color:#475569}.ac-st.readonly{background:#FEF3C7;color:#92400E}
+.ac-due{font-size:12px;color:var(--muted)}
+.ac-do{background:#FFFBEB;border-radius:18px;padding:14px 18px}
+.ac-do ol{margin:0;padding-left:22px;display:grid;gap:6px;line-height:1.55;color:var(--ink-2);font-size:14px}.ac-do ol b{display:inline;font-size:inherit;margin:0}
+.ac-do p,.ac-val p{margin:0;line-height:1.55;color:var(--ink-2);font-size:14px}
+@media (max-width:620px){.ac-card{padding:18px;border-radius:20px}.ac-card header{flex-wrap:wrap}.ac-card header>div{flex-basis:calc(100% - 66px)}.ac-tag{order:3;margin-left:66px}}
+html.dark .ac-card{background:var(--bg-2,#1a1b1f);border-color:var(--line)}
+html.dark .ac-do,html.dark .ac-sec li{background:rgba(255,255,255,.05)}
+html.dark .ac-filt button[aria-pressed="true"]{background:var(--bg)}
 </style>
 <script src="config.js?v=2"></script><script src="fbapi.js?v=2"></script>
 <script>
@@ -2379,7 +2407,7 @@ const GICONS = {
 };
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const IC_OUT = '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>';
-const NAVIC = { seguiment: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', ranking: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>', obertura: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
+const NAVIC = { activitats: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17"/>', seguiment: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', ranking: '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>', obertura: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/>',
   revisio: '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>', qualificacio: '<path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
   informe: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>', guia: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   rubriques: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>', config: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
@@ -2402,7 +2430,7 @@ function radios(path, opts, rerender) { const cur = getP(T().data, path); return
 
 /* ---------- Menú lateral ---------- */
 function menu() {
-  if (role === 'prof') return [['Grup classe', 'prof', [['seguiment', 'Seguiment dels equips'], ['obertura', 'Obertura dels apartats'], ['revisio', 'Revisió dels projectes'], ['qualificacio', 'Qualificació per activitats'], ['ranking', 'Rànquing i ronda d\'inversors'], ['informe', 'Informes dels equips']]], ['Recursos', 'rec', [['guia', 'Guia i criteris'], ['rubriques', 'Rúbriques'], ['config', 'Configuració']]]];
+  if (role === 'prof') return [['Grup classe', 'prof', [['seguiment', 'Seguiment dels equips'], ['obertura', 'Obertura dels apartats'], ['activitats', 'Activitats'], ['revisio', 'Revisió dels projectes'], ['qualificacio', 'Qualificació per activitats'], ['ranking', 'Rànquing i ronda d\'inversors'], ['informe', 'Informes dels equips']]], ['Recursos', 'rec', [['guia', 'Guia i criteris'], ['rubriques', 'Rúbriques'], ['config', 'Configuració']]]];
   return SECS.map(g => [g[1], g[2], g[3].filter(s => (s[0] !== 'criteris' || !G.rubHide) && !amagat(s[0])).map(s => [s[0], s[1]]).concat(g[0] === 'lliura' && G.showGrades ? [['notes', 'Les vostres notes']] : [])]).filter(g => g[2].length);
 }
 function renderSide() {
@@ -2614,7 +2642,7 @@ function segBtnUpdate() {
 }
 /* ---------- Capçalera del professorat: pestanyes de dalt (substitueixen el menú lateral) ---------- */
 const isProfUser = () => !CLOUD || !!(ME && ME.isProf);
-const PTABS = [['seguiment', 'Seguiment dels equips', 'Seguiment'], ['obertura', 'Obertura dels apartats', 'Obertura'], ['revisio', 'Revisió dels projectes', 'Revisió'], ['qualificacio', 'Qualificació per activitats', 'Avaluar'], ['ranking', 'Rànquing i ronda d\'inversors', 'Rànquing'], ['informe', 'Informes dels equips', 'Informes'], ['guia', 'Guia i rúbriques', 'Guia'], ['config', 'Configuració del grup', 'Configuració']];
+const PTABS = [['seguiment', 'Seguiment dels equips', 'Seguiment'], ['obertura', 'Obertura dels apartats', 'Obertura'], ['activitats', 'Activitats: què s\'ha de fer', 'Activitats'], ['revisio', 'Revisió dels projectes', 'Revisió'], ['qualificacio', 'Qualificació per activitats', 'Avaluar'], ['ranking', 'Rànquing i ronda d\'inversors', 'Rànquing'], ['informe', 'Informes dels equips', 'Informes'], ['guia', 'Guia i rúbriques', 'Guia'], ['config', 'Configuració del grup', 'Configuració']];
 // Capçalera del menú lateral: logo (porta a l'inici) i nom de la secció
 // Canvi de vista a la barra lateral del professor: docent o alumne (l'equip es tria després al menú de l'esquerra)
 const rviewHtml = () => `<div class="rview" role="group" aria-label="Veure com"><button type="button" data-rs="prof" aria-pressed="${role === 'prof'}" title="Vista de docent">${ico('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>')}<span>Docent</span></button><button type="button" data-rs="stu" aria-pressed="${role !== 'prof'}" title="Vista d'alumne: veure la web com un equip"${G && G.teams.length ? '' : ' disabled'}>${ico('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}<span>Alumne</span></button></div>`;
@@ -7134,6 +7162,39 @@ function vAvaluacio(v) {
     try { await navigator.clipboard.writeText(x); $('#copyRep').textContent = 'Copiat'; } catch (e) { $('#evComment').value = x; $('#evComment').select(); $('#copyRep').textContent = 'Text a la casella: prem Ctrl+C'; }
   };
 }
+/* ---------- Activitats: totes les activitats del grup i què s'ha de fer a cadascuna (per al professorat) ---------- */
+let actRa = 'tots';
+const ACT_RE = /\b(?:Pt|Act|Pe|Co|Au|CC)\d+\b/;
+// Passos de l'enunciat d'un apartat que són d'aquesta activitat (els que la nomenen o els que no nomenen cap activitat)
+const actSteps = (a, k) => (ENUN[k] || []).filter(x => { const m = x.match(new RegExp(ACT_RE.source, 'g')); return !m || m.includes(a.c); });
+function actFora(a) {
+  if (/^Pe/.test(a.c)) return 'Prova individual amb Google Forms. A la web només s\'hi posa la nota.';
+  if (/^Co/.test(a.c)) return 'Coavaluació entre l\'alumnat, fora de la web. Aquí només s\'hi posa la nota.';
+  if (/^Au/.test(a.c)) return 'Autoavaluació de cada alumne, fora de la web. Aquí només s\'hi posa la nota.';
+  if (a.c === 'Pt3') return 'Es fa al dossier de Design Thinking en paper i es corregeix en paper. Aquí només s\'hi posa la nota.';
+  return 'Es fa fora de la web. Aquí només s\'hi posa la nota.';
+}
+function vActivitats(v) {
+  const acts = ((G && G.acts) || []).filter(a => actRa === 'tots' || a.ra === actRa);
+  const ras = [...new Set(((G && G.acts) || []).map(a => a.ra).filter(Boolean))];
+  const est = k => { const s = stuAccess0(k), d = dueOf(k); return `<span class="ac-st ${s}">${s === 'open' ? 'Obert' : s === 'closed' ? 'Tancat' : 'Només lectura'}</span>${d ? `<span class="ac-due">Lliurament: ${esc(new Date(d + 'T12:00').toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' }))}</span>` : ''}`; };
+  const card = a => {
+    const ks = [...new Set((a.ev || []).map(e => e[0]).filter(k => sec(k) && sec(k).p))];
+    const steps = [...new Set(ks.flatMap(k => actSteps(a, k)))];
+    const meta = [a.ra, a.w ? `pes ${a.w} %` : '', a.ca ? 'CA ' + a.ca : ''].filter(Boolean).map(esc).join(' · ');
+    return `<article class="ac-card" data-ra="${esc(a.ra || '')}">
+      <header><span class="ac-code">${esc(a.c)}</span><div><h3>${esc(a.n)}</h3><p>${meta}</p></div><span class="ac-tag">${ks.length ? 'A la web' : 'Fora de la web'}</span></header>
+      ${ks.length ? `<div class="ac-sec"><b>On es fa</b><ul>${ks.map(k => `<li><span>${esc(sec(k).l)}</span>${est(k)}</li>`).join('')}</ul></div>` : ''}
+      <div class="ac-do"><b>Què ha de fer l'equip</b>${steps.length ? `<ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>` : `<p>${esc(ks.length ? 'Completar els apartats de la web indicats a dalt.' : actFora(a))}</p>`}</div>
+      ${a.crit ? `<div class="ac-val"><b>Què es valora</b><p>${esc(a.crit)}</p></div>` : ''}
+    </article>`;
+  };
+  v.innerHTML = `${head('Per al professorat', 'Activitats')}
+    <p class="muted ac-intro">Totes les activitats del grup, obertes i tancades, amb el que ha de fer l'equip a cadascuna i què es valora.</p>
+    <div class="ac-filt" role="group" aria-label="Filtra per resultat d'aprenentatge">${['tots', ...ras].map(r => `<button type="button" data-acra="${esc(r)}" aria-pressed="${actRa === r}">${r === 'tots' ? 'Totes' : esc(r)}</button>`).join('')}</div>
+    <div class="ac-list">${acts.map(card).join('') || '<p class="muted">No hi ha cap activitat.</p>'}</div>`;
+  v.querySelectorAll('[data-acra]').forEach(b => b.onclick = () => { actRa = b.dataset.acra; render(); });
+}
 function vGuia(v) {
   const CA4 = [['4.1', 'Identifica els problemes de les persones destinatàries com a pas previ a les solucions.', 'empatia'], ['4.2', 'Posa en pràctica el procés creatiu per aconseguir una idea amb valor econòmic, social i/o cultural.', 'idea definir'], ['4.3', 'Dissenya un model de negoci derivat de la idea.', 'lean'], ['4.4', 'Incorpora valors ètics i socials analitzant models de balanç social.', 'ebc'], ['4.5', 'Analitza la contribució de l\'economia circular i del bé comú.', 'ebc sost'], ['4.6', 'Analitza l\'entorn general i específic i el seu impacte en la idea.', 'micro pestel dafo'], ['4.7', 'Realitza entrevistes de problema.', 'entrevistes'], ['4.8', 'Valida la solució amb prototips (encaix problema-solució).', 'prototip'], ['4.9', 'Posa en pràctica tècniques de validació i prototipatge.', 'definir prototip'], ['4.10', 'Experimenta amb estratègies de màrqueting, comunicació i venda.', 'marca p7 pitch']];
   const CA5 = [['5.1', 'Analitza els conceptes d\'emprenedoria i innovació social.', 'idea ebc'], ['5.2', 'Reflexiona sobre el lideratge ètic i sostenible.', 'ebc'], ['5.3', 'Reflexiona sobre la tecnologia com a base del canvi del model productiu.', 'sost'], ['5.4', 'Aplica el Design Thinking per detectar necessitats socials i ambientals.', 'empatia definir'], ['5.5', 'Analitza models de negoci ecosocials i/o de base tecnològica.', 'lean sost'], ['5.6', 'Alinea metes de desenvolupament sostenible amb el model de negoci.', 'sost'], ['5.7', 'Analitza la viabilitat del projecte (inversió, costos, beneficis; formes jurídiques).', 'juridica fiscal inversio treso viab'], ['5.8', 'Investiga opcions financeres socialment responsables.', 'inversio prestec'], ['5.9', 'Defineix els agents implicats i la seva participació.', 'agents']];
@@ -7482,7 +7543,7 @@ function vRanking(v) {
 }
 const VIEWS = { inici: vInici, equip: vEquip, idea: vIdea, empatia: vEmpatia, entrevistes: vEntrevistes, definir: vDefinir, prototip: vPrototip, micro: vMicro, pestel: vPestel, dafo: vDafo,
   lean: vLean, sost: vSost, ebc: vEbc, agents: vAgents, juridica: vJuridica, fiscal: vFiscal, inversio: vInversio, prestec: vPrestec, treso: vTreso, viab: vViab, marca: vMarca, p7: vP7, pitch: vPitch, dossier: vDossier,
-  seguiment: vSeguiment, ranking: vRanking, revisio: vRevisio, avaluacio: vAvaluacio, guia: vGuia, rubriques: vRubriques, config: vConfig, alumnes: vAlumnes, qualificacio: vQualificacio, obertura: vObertura, informe: vInforme, notes: vNotes, criteris: vCriteris, grups: () => { location.hash = ''; } };
+  seguiment: vSeguiment, activitats: vActivitats, ranking: vRanking, revisio: vRevisio, avaluacio: vAvaluacio, guia: vGuia, rubriques: vRubriques, config: vConfig, alumnes: vAlumnes, qualificacio: vQualificacio, obertura: vObertura, informe: vInforme, notes: vNotes, criteris: vCriteris, grups: () => { location.hash = ''; } };
 $('#tabs').insertAdjacentHTML('beforebegin', '<button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false"></button>');
 document.querySelector('.side-foot').insertAdjacentHTML('beforeend', '<div id="sideAction"></div>');
 $('#menuToggle').onclick = () => setNav(!document.querySelector('.side').classList.contains('open'));
