@@ -12,7 +12,8 @@
       "CLAUDE.md",
       "README.md",
       "firestore.rules",
-      "tests/**"
+      "tests/**",
+      "design/**"
     ],
     "headers": [
       {
