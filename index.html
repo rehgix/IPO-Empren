@@ -2196,7 +2196,9 @@ function access(k) {
   return stuAccess(k);
 }
 // Tancat: l'alumnat no el veu enlloc (ni el menú, ni l'inici, ni el dossier). El professor, a la «Vista d'alumne», el veu marcat com a tancat.
-const amagat = k => !!stuView() && !!sec(k) && !!sec(k).p && access(k) === 'closed';
+// Un apartat tancat que l'equip ja ha treballat es continua veient (en només lectura)
+const treballat = k => { const t = role !== 'prof' && G && T(); return !!t && !!sec(k) && !!sec(k).p && workState(t, sec(k)) !== 'none'; };
+const amagat = k => !!(stuView() || (CLOUD && ME && ME.isProf && role !== 'prof' && G && T())) && !!sec(k) && !!sec(k).p && stuAccess(k) === 'closed';
 const tancatProf = k => !!(CLOUD && ME && ME.isProf && role !== 'prof') && !!sec(k) && !!sec(k).p && stuAccess(k) === 'closed';
 // Estat de l'apartat per a l'alumnat (el que veuen ells)
 // Estat de l'apartat segons la planificació (sense mirar l'equip): obert, tancat o només lectura per data
@@ -2213,6 +2215,7 @@ function stuAccess(k) {
   // Per equip: quan una activitat independent ja té nota, els seus apartats no es poden tocar (un apartat tancat, a mà o per data, no es reobre mai)
   if (role !== 'prof' && s === 'open' && secOv(T(), k) === 'x') s = 'readonly';
   if (role !== 'prof' && s === 'open' && sendLocked(T(), k)) s = 'readonly'; // ja enviada
+  if (role !== 'prof' && s === 'closed' && treballat(k)) s = 'readonly'; // tancat però ja treballat: es pot mirar
   return s;
 }
 // Estat de cada apartat per a un equip: 'x' = una activitat independent (lock) de l'apartat ja té nota i queda tancat;
@@ -7050,7 +7053,7 @@ function revLog(t, k) {
 // L'equip ha de millorar l'apartat i encara no l'ha tornat a enviar (encara que ja hi estigui fent canvis)
 const milPending = (t, s) => { const r = t.review[s.k], se = sentOf(t, s.k); return !!r && r.status === 'millorar' && workState(t, s) !== 'sent' && !(se && r.at && se.at > r.at); };
 const okDone = (t, s) => { const r = t.review[s.k], se = sentOf(t, s.k); return !!r && r.status === 'correcte' && !(se && r.at && se.at > r.at); };
-let REV_SEEN = {}, revFilter = 'tots', revK = null, revHide = true; // filtre, apartat que es mira i si s'amaguen els que estan sense fer
+let REV_SEEN = {}, revFilter = 'tots', revK = null, revHide = false; // filtre, apartat que es mira i si s'amaguen els que estan sense fer
 const REV_QUICK = ['Molt bé!', 'Concreteu-ho més.', 'Falta justificar-ho.', 'Reviseu l\'ortografia.', 'Connecteu-ho amb el vostre sector.'];
 function vRevisio(v) {
   const t = G.teams[profTeam]; if (!t) { v.innerHTML = '<p class="muted">No hi ha cap equip.</p>'; return; }
@@ -7065,7 +7068,7 @@ function vRevisio(v) {
   const list = PROG.filter(s => show(s) && !hideN(s));
   if (!list.find(s => s.k === revK)) revK = list.length ? list[0].k : null;
   const pos = list.findIndex(s => s.k === revK), prv = list[pos - 1], nxt = list[pos + 1];
-  const nav = groups.map(([gk, gl, , items]) => { const ss = items.map(([k]) => sec(k)).filter(s => s.p && list.includes(s)); if (!ss.length) return ''; return `<div class="rnav-g" data-g="${gk}"><span>${esc(gl)}</span>${ss.map(s => `<button type="button" class="rnav-i ${s.k === revK ? 'on' : ''}" data-jump="${s.k}" ${s.k === revK ? 'aria-current="true"' : ''}><i class="rdot ${dot(s)}"></i>${esc(s.l)}</button>`).join('')}</div>`; }).join('') || '<p class="small muted" style="padding:4px 8px;margin:0">Cap apartat amb aquest filtre.</p>';
+  const nav = groups.map(([gk, gl, , items]) => { const ss = items.map(([k]) => sec(k)).filter(s => s.p && list.includes(s)); if (!ss.length) return ''; return `<div class="rnav-g" data-g="${gk}"><span>${esc(gl)}</span>${ss.map(s => `<button type="button" class="rnav-i ${s.k === revK ? 'on' : ''}" data-jump="${s.k}" ${s.k === revK ? 'aria-current="true"' : ''}><i class="rdot ${dot(s)}"></i>${esc(s.l)}${stuAccess0(s.k) === 'closed' ? ' <span class="rotag">tancat</span>' : ''}</button>`).join('')}</div>`; }).join('') || '<p class="small muted" style="padding:4px 8px;margin:0">Cap apartat amb aquest filtre.</p>';
   const pager = list.length ? `<div class="rpager">${prv ? `<button type="button" class="btn ghost" data-jump="${prv.k}">← <span>${esc(prv.l)}</span></button>` : '<span></span>'}<span class="rpos">${pos + 1} de ${list.length}</span>${nxt ? `<button type="button" class="btn" data-jump="${nxt.k}"><span>${esc(nxt.l)}</span> →</button>` : '<span></span>'}</div>` : '';
   // L'apartat que es mira: les respostes noves queden llegides. Mentre s'hi és, continuen marcades «Nova» (REV_SEEN guarda l'anterior)
   if (revK && repNew(t).some(x => x.k === revK)) { const vs = t.review._vist = isObj(t.review._vist) ? t.review._vist : {}; REV_SEEN = { [t.id + revK]: Number(vs[revK]) || 0 }; vs[revK] = Date.now(); save(); setTimeout(bellUpdate, 0); }
