@@ -22,6 +22,15 @@ Referència fixa de disseny. Tota pantalla nova o redissenyada l'ha de complir. 
 | 9 | Edpuzzle | https://edpuzzle.com | Fons gairebé blanc, icones de colors plans, un sol botó blau | `refs/09-edpuzzle.jpg` |
 | 10 | Stanford d.school | https://dschool.stanford.edu | Editorial, fons trencat, lletra fina | `refs/10-dschool.jpg` (la pàgina no es va acabar de dibuixar) |
 
+**Segona ronda (apps de feina modernes, 15/12/2026):** les primeres 3 maquetes (Llum, Paper i Taulell) no van agradar perquè «no semblen d'una app moderna». S'hi afegeixen:
+
+| # | Web | URL | Què destaca | Captura |
+|---|-----|-----|-------------|---------|
+| 11 | Attio | https://attio.com | App de gestió clara i compacta: lletra petita i precisa, vores grises fines, botó negre amb radi de 10 px | `refs/11-attio.jpg` |
+| 12 | Raycast | https://www.raycast.com | Panells flotants, dreceres de teclat visibles (⌘K), molta profunditat | `refs/12-raycast.jpg` |
+| 13 | Linear | https://linear.app | Mode fosc, llistes agrupades per estat, icones d'estat rodones | `refs/13-linear.jpg` |
+| 14 | Granola | https://www.granola.ai | App moderna amb finestres d'app dins la pàgina, botons en píndola | `refs/14-granola.jpg` |
+
 No s'ha pogut capturar Quizlet (la web va bloquejar el navegador, error 403), i per això s'ha fet servir Edpuzzle.
 
 ## Fitxes d'anàlisi
