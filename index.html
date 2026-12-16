@@ -1916,6 +1916,44 @@ html.dark .grpbar .gb-t{background:var(--bg)}
 html.dark .ac-card{background:var(--bg-2,#1a1b1f);border-color:var(--line)}
 html.dark .ac-do,html.dark .ac-sec li{background:rgba(255,255,255,.05)}
 html.dark .ac-filt button[aria-pressed="true"]{background:var(--bg)}
+
+/* ========== Apple Design (desembre 2026): resposta immediata, moviment físic, materials i tipografia per mida. Va al final perquè mani ========== */
+:root{--spring:cubic-bezier(.32,.72,0,1);--press:cubic-bezier(.2,.8,.2,1)}
+/* 1 · Resposta: el botó reacciona en prémer (no en deixar anar), sense retard de toc */
+button,a,[role="button"],summary,label,select,input[type="checkbox"],input[type="radio"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:is(.btn,.rb,.lvl,.tback,.tchip,.iws,.qteam,.qgo,.seg button,.rseg button,.navbtn,.rfilters button,.rquick button,.upl,.dashbtn,.linkbtn,[data-go],[data-tab],[data-ptab],.gchip):active:not(:disabled){transform:scale(.97);transition:transform 90ms var(--press)}
+:is(.btn,.rb,.lvl,.tback,.tchip,.seg button,.rseg button,.navbtn,[data-tab],[data-ptab]){transition:transform .35s var(--spring),background-color .18s,border-color .18s,color .18s,box-shadow .18s}
+/* El «hover» només on hi ha ratolí: en mòbil no queda enganxat després de tocar */
+@media (hover:none){.btn:hover,.rb:hover,.lvl:hover,.tback:hover,.tchip:hover{transform:none}}
+/* 2 · Finestres: es materialitzen (escala + desenfocament) i se'n van pel mateix camí */
+.qrbig{background:rgba(15,18,34,.38);-webkit-backdrop-filter:blur(8px) saturate(140%);backdrop-filter:blur(8px) saturate(140%);animation:apScrim .24s ease-out both}
+.qrbig .bkbox{box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 24px 60px -18px rgba(15,18,34,.35),0 2px 6px rgba(15,18,34,.08);animation:apIn .42s var(--spring) both;transform-origin:50% 60%}
+.qrbig.out{animation:apScrimOut .2s ease-in both}.qrbig.out .bkbox{animation:apOut .2s ease-in both}
+@keyframes apScrim{from{opacity:0}}@keyframes apScrimOut{to{opacity:0}}
+@keyframes apIn{from{opacity:0;transform:scale(.94) translateY(10px);filter:blur(6px)}}
+@keyframes apOut{to{opacity:0;transform:scale(.96) translateY(6px);filter:blur(4px)}}
+/* Avís de còpies: sense franja de color a dalt (DESIGN.md) */
+.bkask .bkbox{border:1px solid var(--line);border-top:1px solid var(--line)}
+/* Desplegables: la fletxa gira amb una molla curta */
+details>summary{transition:color .18s}
+/* 3 · Materials: menús i avisos flotants translúcids sobre el contingut */
+.bellpop,.accpop{background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%)}
+/* 4 · Tipografia: el tracking i l'interlineat canvien amb la mida */
+body{font-optical-sizing:auto;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+:is(h1,.big,.tb-n,.sttl h1,.hhero h2){letter-spacing:-.035em;line-height:1.05}
+:is(h2,.list-head,.enun-h,.bkbox>b){letter-spacing:-.015em;line-height:1.2}
+:is(small,.small,.k,.help,.rk-bk,.enun-a){letter-spacing:.005em}
+.help,.intro,.enun ol,.pfield textarea{line-height:1.55}
+.spc,.snums b,.istats b,.rk-l b,.qgrid,.qrav,.dcount,.pill,.iring b,.rsum-i b{font-variant-numeric:tabular-nums}
+/* Enunciat: sense franja lateral de color (DESIGN.md i preferència de l'usuari) */
+.enun{border-left:1px solid var(--line)}
+/* 5 · Focus visible i zones de toc de 44 px al mòbil */
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media (max-width:620px){:is(.btn,.rb,.tback,.tchip,.lvl,.rseg button){min-height:44px}}
+/* 6 · Accessibilitat: menys moviment, menys transparència, més contrast */
+@media (prefers-reduced-motion:reduce){.qrbig,.qrbig .bkbox,.qrbig.out,.qrbig.out .bkbox{animation:apScrim .15s linear both!important}:is(.btn,.rb,.lvl,.tback,.tchip):active{transform:none}}
+@media (prefers-reduced-transparency:reduce){.qrbig{background:rgba(15,18,34,.6);-webkit-backdrop-filter:none;backdrop-filter:none}.bellpop,.accpop{-webkit-backdrop-filter:none;backdrop-filter:none;background:#fff!important}}
+@media (prefers-contrast:more){.btn,.rb,.lvl,.tchip,.tback{border-width:2px}.muted,.help,small{color:var(--ink-2)}}
 </style>
 <script src="config.js?v=2"></script><script src="fbapi.js?v=2"></script>
 <script>
@@ -6183,7 +6221,9 @@ const bkValid = d => d && d.app === 'IPO Emprèn' && (Array.isArray(d.groups) ||
 function bkDialog(html, bind, onClose) {
   const o = document.createElement('div'); o.className = 'qrbig bkdlg'; o.setAttribute('role', 'dialog');
   o.innerHTML = `<div class="bkbox">${html}</div>`;
-  const close = () => { if (!o.isConnected) return; o.remove(); document.removeEventListener('keydown', k); onClose && onClose(); }, k = e => { if (e.key === 'Escape') close(); };
+  // Se'n va pel mateix camí per on ha entrat (si es vol menys moviment, de cop)
+  const close = () => { if (!o.isConnected || o.classList.contains('out')) return; document.removeEventListener('keydown', k); onClose && onClose();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return o.remove(); o.classList.add('out'); setTimeout(() => o.remove(), 200); }, k = e => { if (e.key === 'Escape') close(); };
   o.onclick = e => { if (e.target === o || e.target.closest('[data-bkclose]')) close(); }; document.addEventListener('keydown', k);
   document.body.appendChild(o); bind && bind(o, close); return close;
 }
