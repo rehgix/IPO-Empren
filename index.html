@@ -2368,13 +2368,13 @@ function sendLocked(t, k) {
 }
 function workState(t, s) {
   if (!s || !s.p) return null;
+  if (secState(t, s) === 'none') return 'none'; // buit: mai consta com a enviat, encara que l'activitat tingui nota (p. ex. feta en paper)
   const se = sentOf(t, s.k), rv = t.review[s.k] || {}, h = secHash(t, s.k), same = !!se && se.h === h;
   const resent = same && !!rv.status && !!rv.at && se.at > rv.at; // tornat a enviar després de l'última revisió
   // Amb nota o amb «correcte» consta com a lliurat, encara que l'equip no l'hagi enviat
   const o = secOv(t, s.k) || '';
   if (o === 'x' || (o[0] === 'g' && !se && o.slice(1) === h && rv.status !== 'millorar')) return rv.status === 'correcte' ? 'correcte' : 'sent';
   if (rv.status === 'correcte' && !resent && (rv.h ? rv.h === h : same || !se)) return 'correcte';
-  if (secState(t, s) === 'none') return 'none';
   if (same) return rv.status && !resent ? rv.status : 'sent';
   // «A millorar» no consta com a lliurat, encara que s'hagués enviat abans
   if (rv.status === 'millorar' && rv.h === h) return 'millorar';
