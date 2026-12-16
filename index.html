@@ -2275,7 +2275,9 @@ const tancatProf = k => !!(CLOUD && ME && ME.isProf && role !== 'prof') && !!sec
 function stuAccess0(k) {
   if (!G || k === 'inici' || k === 'dossier' || k === 'notes' || k === 'criteris') return 'open';
   const a = (G.access || {})[k] || {};
-  let s = a.state === 'closed' && a.from && todayISO() >= a.from ? 'open' : (a.state || 'open');
+  // Els apartats nous de la programació 26-27 que encara no tenen obertura guardada queden tancats fins que el professor els obri
+  const st = a.state || (['entorn', 'tramits'].includes(k) && G.access ? 'closed' : 'open');
+  let s = st === 'closed' && a.from && todayISO() >= a.from ? 'open' : st;
   if (s === 'open' && a.until && todayISO() > a.until) s = 'readonly';
   return s;
 }
@@ -2372,6 +2374,13 @@ function updateSendBar() { const el = $('#sendBarWrap'); if (!el || role === 'pr
 function bindSendBar() { const b = $('#sendSec'); if (b) b.onclick = () => { sendSection(tab); updateSendBar(); renderSide(); toast('Apartat enviat al professor.'); };
   const u = $('#unsendSec'); if (u) u.onclick = () => { const k = tab; bkDialog(`<div class="bkic">↩️</div><b>Desfer l'enviament?</b><p class="small">L'apartat tornarà a quedar «En edició» i el podreu modificar. Recordeu tornar-lo a enviar${dueOf(k) ? ` abans de la data límit (${dayCa(dueOf(k))}) per no perdre la insígnia ⏱️ ni tenir la nota màxima de ${NOTA_TARD}` : ''}.</p><div class="row"><button type="button" class="btn ghost" data-bkclose>Cancel·lar</button><button type="button" class="btn" id="unsOk">Desfer l'enviament</button></div>`,
     (o, close) => { $('#unsOk').onclick = () => { close(); unsendSection(k); render(); toast('Enviament desfet: ja podeu editar l\'apartat.'); }; }); }; }
+// Un sol cop per grup (programació 26-27): es tanquen tots els apartats en què cap equip no ha escrit res; els que ja tenen feina queden com estaven.
+// Les dates d'obertura automàtica, límit i tancament es mantenen. Només el professor, amb tots els equips carregats.
+function accMigrate() {
+  if (!G || !G.access || G.accV >= 1) return false;
+  ALL.filter(s => s.p).forEach(s => { const fet = G.teams.some(t => workState(t, s) !== 'none'), a = G.access[s.k] || (G.access[s.k] = { state: fet ? 'open' : 'closed', from: '' }); if (!fet) a.state = 'closed'; });
+  G.accV = 1; return true;
+}
 function defaultAccess(openKeys) { const o = {}; ALL.filter(s => s.p).forEach(s => { o[s.k] = { state: openKeys.includes(s.k) ? 'open' : 'closed', from: '' }; }); return o; }
 // Els grups nous comencen amb tots els apartats tancats: el professor els obre a «Obertura dels apartats»
 // Paperera: els equips esborrats es poden recuperar durant uns dies abans d'eliminar-se del tot
@@ -2396,7 +2405,7 @@ function claimRow() {
 function trashTeam(i) { const t = G.teams.splice(i, 1)[0]; if (!t) return; const pn = projName(t);
   (G.trash = G.trash || []).push(Object.assign({ id: t.id, name: t.name + (pn !== t.name ? ' · ' + pn : ''), at: Date.now() }, CLOUD ? {} : { t })); }
 function purgeTrash() { const lim = Date.now() - TRASH_DAYS * 864e5, n = (G.trash || []).length; G.trash = (G.trash || []).filter(x => isObj(x) && x.id && x.at > lim); return G.trash.length !== n; }
-function newGroup(name, teams, sector) { return { v: 1, access: defaultAccess([]), name, sector: sector || 'electricitat', teams: teams.map(n => ({ id: newId(), name: n, members: [], data: emptyData(sector), review: {}, delivered: null, evals: { levels: {}, comment: '' } })) }; }
+function newGroup(name, teams, sector) { return { v: 1, access: defaultAccess([]), accV: 1, name, sector: sector || 'electricitat', teams: teams.map(n => ({ id: newId(), name: n, members: [], data: emptyData(sector), review: {}, delivered: null, evals: { levels: {}, comment: '' } })) }; }
 
 /* ---------- Seccions ---------- */
 const cnt = (obj, keys) => keys.filter(k => filled(obj[k])).length;
@@ -5595,7 +5604,7 @@ function teamFromDoc(d) {
   return normTeam(t);
 }
 const groupFields = () => {
-  const cfg = {}; ['sector', 'color', 'emoji', 'acts', 'rubs', 'evalV', 'aiCfg', 'access', 'allowPaste', 'rubHide', 'profName', 'profFem'].forEach(k => { if (G[k] !== undefined) cfg[k] = G[k]; });
+  const cfg = {}; ['sector', 'color', 'emoji', 'acts', 'rubs', 'evalV', 'accV', 'aiCfg', 'access', 'allowPaste', 'rubHide', 'profName', 'profFem'].forEach(k => { if (G[k] !== undefined) cfg[k] = G[k]; });
   if ((G.trash || []).length) cfg.trash = G.trash.map(x => ({ id: x.id, name: x.name, at: x.at }));
   const profs = Array.from(new Set([ME.adm ? '' : ME.email].concat((G.profs || []).map(x => String(x).toLowerCase())))).filter(Boolean);
   return { name: G.name || 'Grup', profs, showGrades: !!G.showGrades, cfg: J(cfg), teamList: G.teams.map(t => ({ id: t.id, name: t.name })), teamIds: G.teams.map(t => t.id), w: writeWindows(), join: G.join !== false };
@@ -6021,6 +6030,7 @@ async function openProf() {
   G.teams = docs.map(teamFromDoc);
   await Promise.all(G.teams.map(async t => { const ps = await FB.list(gpath('teams', t.id, 'prof')).catch(() => []); ps.forEach(p => { const v = P(p.v) || {}; if (p.id === 'review') t.review = v; else if (p.id === 'ai') t.ai = v; else if (p.id === 'grades') { t.grades = v.grades || {}; t.evals = v.evals || { levels: {}, comment: '' }; } }); }));
   ensureEval(); if (!G.access) G.access = defaultAccess(ALL.filter(s => s.p).map(s => s.k));
+  if (ME && ME.isProf) accMigrate();
   if (CLOUD && groupOwner() && USER && USER.name && G.profName !== USER.name) G.profName = USER.name; // per dir «professor» o «professora» a l'alumnat
   G.teams.forEach(snapTeam); SNAP.group = J(groupFields());
   if (J(groupFields()) !== J({ name: GROUP.name, profs: GROUP.profs, showGrades: !!GROUP.showGrades, cfg: GROUP.cfg, teamList: GROUP.teamList, teamIds: GROUP.teamIds, w: GROUP.w, join: GROUP.join !== false })) { SNAP.group = ''; cloudSave(); }
