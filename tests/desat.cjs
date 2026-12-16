@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..'), ORIGIN = 'https://ipo.test/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.woff2': 'font/woff2', '.css': 'text/css' };
-const KEYS = ['idea','empatia','entrevistes','definir','prototip','micro','pestel','dafo','lean','sost','ebc','agents','juridica','fiscal','inversio','finan','prestec','treso','viab','marca','pitch','p7','_meta','_who'];
+const KEYS = ['idea','empatia','entrevistes','definir','prototip','micro','pestel','dafo','lean','sost','ebc','agents','juridica','fiscal','inversio','finan','prestec','treso','viab','marca','pitch','p7','entorn','_meta','_who'];
 const exp = Date.now() + 100 * 864e5;
 let DB, DOWN = false, LOG = [], OPEN = [];
 function reset() { DOWN = false; LOG = []; DB = {
@@ -96,7 +96,7 @@ const res = []; const ok = (name, cond, extra = '') => { res.push((cond ? 'OK   
     const mm = JSON.parse(DB['groups/g1/teams/t1'].members); ok('2 (informatiu, al cap de 3 s) els tres queden apuntats a la fitxa de l\'equip', ['s1','s2','s3'].every(u => mm.some(m => m.uid === u)), mm.map(m => m.name + ':' + m.uid).join(','));
     // Ara cadascú en un apartat diferent
     const tabs = ['pitch', 'juridica', 'p7']; const got = [];
-    await Promise.all([a, b, c].map(async (p, i) => { await goTab(p, tabs[i]); await p.waitForTimeout(300); const sel = '#view textarea[data-path], #view textarea[data-list], #view input[type=text][data-path]'; if (!await p.locator(sel).count()) { got[i] = null; return; } await type(p, sel, 'Feina de ' + tabs[i], 50); got[i] = await p.locator(sel).first().evaluate(e => e.dataset.path || `${e.dataset.list}.${e.dataset.idx}.${e.dataset.key}`); }));
+    await Promise.all([a, b, c].map(async (p, i) => { await goTab(p, tabs[i]); await p.waitForTimeout(300); const sel = '#view textarea[data-path]:visible, #view textarea[data-list]:visible, #view input[type=text][data-path]:visible'; if (!await p.locator(sel).count()) { got[i] = null; return; } await type(p, sel, 'Feina de ' + tabs[i], 50); got[i] = await p.locator(sel).first().evaluate(e => e.dataset.path || `${e.dataset.list}.${e.dataset.idx}.${e.dataset.key}`); }));
     await a.waitForTimeout(3000);
     const getP = (o, p) => p.split('.').reduce((x, k) => x == null ? x : x[k], o);
     tabs.forEach((t, i) => { if (!got[i]) return ok('2 apartat ' + t, false, 'no hi ha cap camp'); const v = getP({ [got[i].split('.')[0]]: dbData(got[i].split('.')[0]) }, got[i]); ok('2 apartats diferents: ' + t, v === 'Feina de ' + t, got[i] + '=' + JSON.stringify(v)); });

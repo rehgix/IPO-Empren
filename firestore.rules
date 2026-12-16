@@ -43,10 +43,12 @@ service cloud.firestore {
         keyOk(aff, w, ov, 'idea', 'idea') && keyOk(aff, w, ov, 'empatia', 'empatia') && keyOk(aff, w, ov, 'entrevistes', 'entrevistes') && keyOk(aff, w, ov, 'definir', 'definir')
         && keyOk(aff, w, ov, 'prototip', 'prototip') && keyOk(aff, w, ov, 'micro', 'micro') && keyOk(aff, w, ov, 'pestel', 'pestel') && keyOk(aff, w, ov, 'dafo', 'dafo')
         && keyOk(aff, w, ov, 'lean', 'lean') && keyOk(aff, w, ov, 'ebc', 'ebc') && keyOk(aff, w, ov, 'agents', 'agents') && keyOk(aff, w, ov, 'juridica', 'juridica')
-        && keyOk(aff, w, ov, 'fiscal', 'fiscal') && keyOk(aff, w, ov, 'inversio', 'inversio') && keyOk(aff, w, ov, 'prestec', 'prestec') && keyOk(aff, w, ov, 'treso', 'treso')
+        && keyOk(aff, w, ov, 'inversio', 'inversio') && keyOk(aff, w, ov, 'prestec', 'prestec') && keyOk(aff, w, ov, 'treso', 'treso')
         && keyOk(aff, w, ov, 'viab', 'viab') && keyOk(aff, w, ov, 'marca', 'marca') && keyOk(aff, w, ov, 'pitch', 'pitch') && keyOk(aff, w, ov, 'p7', 'p7')
         // Dades que s'omplen des d'un altre apartat: el finançament (a «inversio») i la sostenibilitat (a «sost» i «lean»)
-        && keyOk(aff, w, ov, 'finan', 'inversio')
+        && keyOk(aff, w, ov, 'finan', 'inversio') && keyOk(aff, w, ov, 'entorn', 'entorn')
+        // Les obligacions fiscals (Act7) i els tràmits (Act8) es desen a «fiscal» des de dos apartats
+        && (keyOk(aff, w, ov, 'fiscal', 'fiscal') || ovOk(w, ov, 'fiscal', 'tramits'))
         && (keyOk(aff, w, ov, 'sost', 'sost') || ovOk(w, ov, 'sost', 'lean'))
         && keyOk(request.resource.data.diff(resource.data).affectedKeys(), w, ov, 'members', 'equip');
     }
@@ -54,7 +56,7 @@ service cloud.firestore {
     function dataKeysOk() {
       return request.resource.data.get('data', {}).diff(resource.data.get('data', {})).affectedKeys().hasOnly(['idea', 'empatia', 'entrevistes', 'definir',
         'prototip', 'micro', 'pestel', 'dafo', 'lean', 'sost', 'ebc', 'agents', 'juridica', 'fiscal', 'inversio', 'finan',
-        'prestec', 'treso', 'viab', 'marca', 'pitch', 'p7', '_meta', '_who']);
+        'prestec', 'treso', 'viab', 'marca', 'pitch', 'p7', 'entorn', '_meta', '_who']);
     }
     // LLIURAMENT: la data ha de ser la d'ara (amb un marge d'una hora pel rellotge de l'ordinador); no es pot posar una data antiga
     function deliveredOk() {
