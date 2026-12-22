@@ -392,7 +392,7 @@ input[type=color]{width:64px;height:40px;border:1px solid var(--line);border-rad
 .reportview .rgrades b{font-size:26px}
 .reportview h2{margin:26px 0 10px}
 .reportview h4{font-size:12px;margin:14px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.reportview .rtab{width:100%;border-collapse:collapse;font-size:14px}
+.reportview .rtbl{width:100%;border-collapse:collapse;font-size:14px}
 .reportview .rasum td{background:var(--soft);font-weight:600}
 .reportview .ract{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
 .reportview .rah{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
@@ -517,8 +517,8 @@ table.fin.treso tr.sub td:first-child,table.fin.treso tr.tot td:first-child{back
 .g-hi{background:#dcf5e7;color:#13804a}.g-ok{background:#e0f2f1;color:#0f766e}.g-mid{background:#fff1d6;color:#a85f00}.g-low{background:#fde3e1;color:#b3261e}.g-none{background:#f0f0f2;color:#6b6b72}
 .reportview .rnote.g-hi,.reportview .rnote.g-ok,.reportview .rnote.g-mid,.reportview .rnote.g-low,.reportview .rnote.g-none,.reportview .rgrades b[class^="g-"]{background:none}
 .reportview .rnote.g-hi,.reportview .rgrades b.g-hi{color:#13804a}.reportview .rnote.g-ok,.reportview .rgrades b.g-ok{color:#0f766e}.reportview .rnote.g-mid,.reportview .rgrades b.g-mid{color:#a85f00}.reportview .rnote.g-low,.reportview .rgrades b.g-low{color:#b3261e}
-.reportview .rgrades .ra-ra4{border-top:4px solid var(--tn-ra4)}.reportview .rgrades .ra-ra5{border-top:4px solid var(--tn-ra5)}
-.reportview .ract.ra-ra4{border-left:4px solid var(--tn-ra4)}.reportview .ract.ra-ra5{border-left:4px solid var(--tn-ra5)}
+.reportview .rgrades .ra-ra4{background:#EEF3FF;border-color:transparent}.reportview .rgrades .ra-ra5{background:#F5EFFD;border-color:transparent}
+
 .reportview table.fin tr.rasec td{font-size:12px;font-weight:700;box-shadow:none}
 .reportview table.fin tr.rasum td{background:var(--tone-m)!important;font-weight:700}
 table.matrix thead input{min-width:130px}
@@ -1713,7 +1713,7 @@ body{background:var(--page)}
 body.has-rail .ttabs{width:224px;padding:18px 14px;gap:2px;border-right-color:var(--line)}
 .ttabs button{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 12px;border-radius:11px;font:500 14.5px/1.2 var(--font);color:#57524A;text-align:left}
 .ttabs button:hover{background:var(--soft);color:var(--ink)}
-.ttabs button[aria-selected="true"]{background:#FFF1E3;color:#A8430A;font-weight:650}
+.ttabs button[aria-current]{background:#FFF1E3;color:#A8430A;font-weight:650}
 .ttabs .nic svg{width:19px;height:19px}
 .ttabs .ncount{position:static;margin-left:auto}
 @media (min-width:861px){body.has-rail .panel{margin-left:224px}body.has-rail .tbrand{display:none}}
@@ -1842,7 +1842,7 @@ body.has-rail .ttabs{width:224px;padding:18px 14px;gap:2px;border-right-color:va
 @media (max-width:620px){.imgv-b span{display:none}.imgv-m{position:relative;padding:0 8px 76px}.imgv-n{position:absolute;bottom:18px;width:44px;height:44px}[data-ivp]{left:calc(50% - 56px)}[data-ivn]{right:calc(50% - 56px)}}
 /* Avís de les còpies de seguretat: ha de semblar una funció de l'eina, no un avís de galetes */
 .bkask{background:rgba(20,16,10,.55);backdrop-filter:blur(3px)}
-.bkask .bkbox{width:min(560px,100%);padding:26px;gap:14px;border:0;border-top:6px solid var(--pri);border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45)}
+.bkask .bkbox{width:min(560px,100%);padding:26px;gap:14px;border:0;border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.45)}
 .bkhd{display:flex;align-items:center;gap:14px}
 .bkhd b{display:block;font-size:22px;letter-spacing:-.02em;line-height:1.15}
 .bkask .bkic{flex:none;width:52px;height:52px;border-radius:15px;background:#FFF1E3}.bkask .bkic svg{stroke:#C4510A;width:28px;height:28px}
@@ -1886,8 +1886,8 @@ body.has-rail .ttabs{width:224px;padding:18px 14px;gap:2px;border-right-color:va
 html.dark .grpbar .gb-t{background:var(--bg)}
 .roic{display:inline-grid;place-items:center;margin-left:auto;flex:none;color:var(--side-muted);opacity:.8}
 .roic svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-[aria-selected="true"] .roic{color:inherit;opacity:.75}
-[aria-selected="true"] .rotag{color:inherit;border-color:currentColor;opacity:.8}
+[aria-current] .roic,[aria-selected="true"] .roic{color:inherit;opacity:.75}
+[aria-current] .rotag,[aria-selected="true"] .rotag{color:inherit;border-color:currentColor;opacity:.8}
 .qgridw{position:relative}
 .qgridw::after{content:"";position:absolute;top:14px;bottom:14px;right:16px;width:28px;pointer-events:none;background:linear-gradient(to left,rgba(20,16,10,.10),transparent);border-radius:0 10px 10px 0;opacity:0;transition:opacity var(--t-fast)}
 .qgridw.qmore::after{opacity:1}
@@ -1940,8 +1940,8 @@ body.has-rail .ttabs,.side{background:#17181B!important;border-right-color:#1718
 body.has-rail .ttabs *,.side .rbrand{color:#D9DAE0}
 .rbrand{color:#fff!important}
 .ttabs button{color:#B9BBC3!important}.ttabs button:hover{background:#23252A!important;color:#fff!important}
-.ttabs button[aria-selected="true"]{background:#F5A00F!important;color:#1A1203!important}
-.ttabs button[aria-selected="true"] *{color:#1A1203!important}
+.ttabs button[aria-current]{background:#F5A00F!important;color:#1A1203!important}
+.ttabs button[aria-current] *{color:#1A1203!important}
 #tbRole .rseg,.side .role .rseg{background:#23252A!important;border-color:#2E3036!important}
 #tbRole .rseg button,.side .role .rseg button{color:#C9CBD2!important}
 #tbRole .rseg button[aria-pressed="true"],.side .role .rseg button[aria-pressed="true"]{background:#fff!important;color:#17181B!important}
@@ -1969,8 +1969,18 @@ body{margin:0!important}
 /* Substituts */
 .subuse{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.subuse input{flex:1 1 200px;min-width:0;max-width:320px}#sbIn{letter-spacing:.06em;text-transform:uppercase}#sbIn::placeholder{letter-spacing:.06em}
 .subdates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:460px;margin:8px 0}.subdates input{width:100%;min-width:0}:is(.subdates,.subrow) input[type=date]{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:16px var(--font);color:var(--ink);box-sizing:border-box}.pfield .lb{font-weight:600}
-.sublist{display:grid;gap:12px}.subrow{background:var(--soft);border-radius:16px;padding:16px}.subrow p{margin:6px 0 0}.subrow .row{margin-top:12px}.subtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.subtop code{font-size:18px;font-weight:650;letter-spacing:.05em}
+.sublist{display:grid;gap:12px}.subrow{background:var(--soft);border-radius:16px;padding:16px}.subrow p{margin:6px 0 0}.subrow .row{margin-top:12px}.subnt{white-space:pre-wrap;overflow-wrap:anywhere}.subtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.subtop code{font-size:18px;font-weight:650;letter-spacing:.05em}
 .gmw[hidden]{display:none}
+/* Contrast suficient dels textos petits sobre fons de color */
+:root{--muted:#5F5A51}
+.shd{color:#6B655C}.sosttag{color:#1C6B3C}.rtab em{color:#8A4700}.cfgtabs button.danger,.cfgtabs button.danger.on{color:#B01C1C}.num.neg,.neg{color:#C01B1B}
+#view[data-g="prof"] > .head .label{color:#8A5200}#view[data-g] details.ex summary,.rnav-g > span{color:color-mix(in srgb,var(--gc) 78%,#000)}
+.reportview table.fin tr.rasec td{color:color-mix(in srgb,var(--tone) 80%,#000)}.app table.fin tr.sec:is(.t-pn,.t-in) td{color:#2A5B42}.app table.fin tr.sec.t-pas td{color:#74481A}
+.rtw{overflow-x:auto}.reportview .gchip.g-hi{color:#0F6B3D}
+/* Resum per al substitut */
+.sbnote{background:#FFF4DF;border-radius:16px;padding:14px 16px;margin-bottom:16px}.sbnote p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.sbks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:20px 28px}.sbk h3{font-size:15px;margin:0 0 6px}.sbk .pd-i{padding:8px 0;width:100%}.sbk p{margin:6px 0 0}
+.sbev{list-style:none;margin:0;padding:0;font-size:14px}.sbev li{display:flex;gap:12px;padding:8px 0}.sbev b{flex:none;min-width:62px}
 /* ========== Apple Design (desembre 2026): resposta immediata, moviment físic, materials i tipografia per mida. Va al final perquè mani ========== */
 :root{--spring:cubic-bezier(.32,.72,0,1);--press:cubic-bezier(.2,.8,.2,1)}
 /* 1 · Resposta: el botó reacciona en prémer (no en deixar anar), sense retard de toc */
@@ -2367,7 +2377,7 @@ const DUE_MARGE = 5, NOTA_TARD = 5; // dies entre la data límit i el tancament;
 function lliuraOf(t, k) { const d = dueOf(k), f = firstSent(t, k); return !d || !f ? '' : f < dayEnd(d) ? 'temps' : 'tard'; }
 // Una tasca enviada ja no es pot editar, tret que el professor demani millores o obri l'edició a l'equip (review[k].ob) després de l'enviament
 function sendLocked(t, k) {
-  const se = t && sentOf(t, k); if (!se || !sec(k) || !sec(k).p || se.h !== secHash(t, k)) return false;
+  const se = t && sentOf(t, k); if (!se || !sec(k) || !sec(k).p || se.h !== secHash(t, k) || secState(t, sec(k)) === 'none') return false;
   const rv = t.review[k] || {};
   return !((rv.status === 'millorar' && Number(rv.at) > se.at) || Number(rv.ob) > se.at);
 }
@@ -2744,7 +2754,7 @@ function render() {
     dOpen = vk === render.k ? dKeys().filter(([d]) => d.open).map(([, k]) => k) : []; render.k = vk;
   if (role !== 'prof' && sec(tab) && sec(tab).p && access(tab) === 'closed') lockedPage(v, tab);
   else (VIEWS[tab] || (() => { v.innerHTML = ''; }))(v);
-  requestAnimationFrame(() => qMore());
+  requestAnimationFrame(() => { qMore(); v.querySelectorAll('.tablebox,.qscroll,.rtw').forEach(b => { if (b.scrollWidth > b.clientWidth + 1) b.tabIndex = 0; }); }); // les taules que es desplacen, també amb el teclat
   if (dOpen.length) dKeys().forEach(([d, k]) => { if (dOpen.includes(k)) d.open = true; });
   topGroup();
   updateTeamBanner();
@@ -2771,7 +2781,11 @@ const PTABS = [['seguiment', 'Seguiment dels equips', 'Seguiment'], ['obertura',
 // Canvi de vista a la barra lateral del professor: docent o alumne (l'equip es tria després al menú de l'esquerra)
 const rviewHtml = () => `<div class="rview" role="group" aria-label="Veure com"><button type="button" data-rs="prof" aria-pressed="${role === 'prof'}" title="Vista de docent">${ico('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/>')}<span>Docent</span></button><button type="button" data-rs="stu" aria-pressed="${role !== 'prof'}" title="Vista d'alumne: veure la web com un equip"${G && G.teams.length ? '' : ' disabled'}>${ico('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')}<span>Alumne</span></button></div>`;
 const railHead = l => `<a class="rbrand" href="#" title="Anar a l'inici"><span class="logo"><img src="icons/bombeta.png" alt="" width="40" height="46"></span>IPO Emprèn</a>${l ? `<span class="rsec">${l}</span>` : ''}`;
-const tabBtn = (k, l, on, n, sh) => `<button type="button" data-ptab="${k}" aria-selected="${on}" title="${esc(l)}" aria-label="${esc(l)}">${nic(k)}<span class="tl">${sh || l}</span>${n ? `<span class="ncount">${n}</span>` : ''}</button>`;
+// Color de text llegible sobre un fons: el preferit si hi ha prou contrast (4,5) i, si no, blanc o negre
+const lumHex = h => { const x = /^#([0-9a-f]{6})$/i.exec(h || ''); if (!x) return 0; const n = parseInt(x[1], 16), f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16 & 255) + .7152 * f(n >> 8 & 255) + .0722 * f(n & 255); };
+const ctrHex = (a, b) => { const x = lumHex(a), y = lumHex(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const inkOn = (bg, pref = '#ffffff') => ctrHex(pref, bg) >= 4.5 ? pref : ctrHex('#ffffff', bg) >= 4.5 ? '#ffffff' : '#17181B';
+const tabBtn = (k, l, on, n, sh) => `<button type="button" data-ptab="${k}"${on ? ' aria-current="page"' : ''} title="${esc(l)}" aria-label="${esc(l)}">${nic(k)}<span class="tl">${sh || l}</span>${n ? `<span class="ncount">${n}</span>` : ''}</button>`;
 // Menú lateral (barra d'icones amb nom): en pantalles petites s'obre amb el botó de dalt a l'esquerra
 const railSet = on => { document.body.classList.toggle('railopen', on); const b = $('#railBtn'); b.setAttribute('aria-expanded', String(on)); b.setAttribute('aria-label', on ? 'Tancar el menú' : 'Obrir el menú'); };
 function topOff() { const h = $('#topHead'); h.hidden = true; document.body.classList.remove('has-top', 'has-rail'); railSet(false); $('#tbTabs').innerHTML = $('#tbGrp').innerHTML = $('#tbSub').innerHTML = ''; }
@@ -2974,7 +2988,7 @@ function heroFoot(t) {
   const fm = d.juridica && PE.FORMS[d.juridica.forma], ods = ((d.sost && d.sost.ods) || []).filter(i => i >= 1 && i <= 17);
   const people = ms.length ? ms.map(m => { const rs = ROL_KEYS.map(k => rolN(m[k])).filter(Boolean); return `<span class="ich p"${rs.length ? ` title="${esc(rs.join(' · '))}"` : ''}>${esc(nomBo(m.name) || m.name)}</span>`; }).join('') : '<span class="ich">Encara no heu afegit ningú</span>';
   const facts = [`<span class="ich">${esc(sectorLabel(d.idea.sector) || 'Cicle per definir')}</span>`, fm ? `<span class="ich">${esc(fm.label)}</span>` : '',
-    ods.length ? `<span class="ich iods" title="Objectius de Desenvolupament Sostenible">ODS ${ods.map(i => `<i style="background:${ODS_COL[i - 1]}" title="${esc(i + '. ' + PE.ODS[i - 1])}">${i}</i>`).join('')}</span>` : ''].join('');
+    ods.length ? `<span class="ich iods" title="Objectius de Desenvolupament Sostenible">ODS ${ods.map(i => `<i style="background:${ODS_COL[i - 1]};color:${inkOn(ODS_COL[i - 1])}" title="${esc(i + '. ' + PE.ODS[i - 1])}">${i}</i>`).join('')}</span>` : ''].join('');
   return `<div class="ifoot2"><div class="ichs">${people}</div><div class="ichs">${facts}</div></div>`;
 }
 function vInici(v) {
@@ -4355,7 +4369,7 @@ function vMarca(v) {
       + ta('marca.justTipo', 'Tipografia', 'Quin tipus de lletra fa servir (rodona, recta, de pal sec, manuscrita, gruixuda...)? Quina sensació dona i per què l\'heu triada?', 3)))
     + card('Cultura empresarial', pad(ta('marca.missio', 'Missió', 'Per què existeix l\'empresa? Què fa i per a qui?', 2) + ta('marca.visio', 'Visió', 'Què vol arribar a ser l\'empresa d\'aquí a uns anys?', 2) + ta('marca.valors', 'Valors', 'Els principis que guien el comportament de l\'empresa.', 2))));
   const prev = () => { const m = T().data.marca, el = $('#brandPrev'); if (!el) return;
-    el.innerHTML = `<div class="bp" style="background:${col(m.color2, '#111113')};color:#fff">${logoSrc(m.logo) ? `<img src="${imgSrc(m.logo)}" alt="Logo">` : `<div class="bp-ph" style="background:${col(m.color1, '#f7a21b')}">${esc((m.nom || '?').slice(0, 1).toUpperCase())}</div>`}<div><div class="bp-n">${esc(m.nom || 'Nom de l\'empresa')}</div><div class="bp-s" style="color:${col(m.color1, '#f7a21b')}">${esc(m.eslogan || 'El vostre eslògan')}</div></div></div>`; };
+    el.innerHTML = `<div class="bp" style="background:${col(m.color2, '#111113')};color:${inkOn(col(m.color2, '#111113'))}">${logoSrc(m.logo) ? `<img src="${imgSrc(m.logo)}" alt="Logo">` : `<div class="bp-ph" style="background:${col(m.color1, '#f7a21b')}">${esc((m.nom || '?').slice(0, 1).toUpperCase())}</div>`}<div><div class="bp-n">${esc(m.nom || 'Nom de l\'empresa')}</div><div class="bp-s" style="color:${inkOn(col(m.color2, '#111113'), col(m.color1, '#f7a21b'))}">${esc(m.eslogan || 'El vostre eslògan')}</div></div></div>`; };
   liveFn = prev; prev();
   const rer = () => { const y = window.scrollY; render(); window.scrollTo(0, y); };
   const esbIn = $('#esbIn');
@@ -5045,16 +5059,40 @@ function gradeCard(t, a) {
       ${st.error ? `<div class="notice" style="margin-top:8px">${esc(st.error)}</div>` : ''}</div>` : ''}`), subActs(a).length ? `<span class="gnotes">${[['Grupal', g.nota]].concat(subActs(a).map(x => [x.c, (t.grades[x.c] || {}).nota])).map(([l, n]) => `<span>${esc(l)} <b class="gchip ${gcls(n)}">${f1(n)}</b></span>`).join('')}</span>` : g.nota !== undefined && g.nota !== '' ? `Nota ${f1(g.nota)}` : 'Sense nota');
 }
 // Graella de notes de tot el grup: un equip per fila i una activitat per columna (toca una nota per corregir-la)
+// Notes en Excel: una fila per alumne (la seva nota si la rúbrica té criteris individuals; si no, la de l'equip), una per equip i la llista d'activitats
+const num2 = x => x === null || x === undefined || x === '' || isNaN(x) ? '' : Math.round(Number(x) * 100) / 100;
+const notaDe = (t, a, k) => { const g = t.grades[a.c] || {}, m = k && Array.isArray(g.ind) ? g.ind.find(x => x && x.k === k) : null; return num2(m ? m.nota : g.nota); };
+// La mateixa mitjana ponderada que raGradeAct, amb les notes de l'alumne
+const raDe = (t, ra, k) => { const l = G.acts.filter(a => a.ra === ra && Number(a.w) > 0).map(a => [Number(a.w), notaDe(t, a, k)]).filter(x => x[1] !== ''), W = l.reduce((s, x) => s + x[0], 0); return W ? num2(l.reduce((s, x) => s + x[0] * x[1], 0) / W) : ''; };
+function notesAoa() {
+  const cs = G.acts.map(a => a.c), cap = ['RA4', 'RA5'].concat(cs), nn = x => normNom(nomBo(x)), real = typeof CLOUD !== 'undefined' && CLOUD && ROSTER.length;
+  const fila = (t, k) => ['RA4', 'RA5'].map(r => raDe(t, r, k)).concat(G.acts.map(a => notaDe(t, a, k)));
+  const al = G.teams.flatMap(t => { const l = teamStudents(t).map(m => [m.n, ((real && ROSTER.find(x => x.id === m.k)) || {}).email || '', t, m.k]), hi = l.map(x => nn(x[0]));
+    // Noms escrits a l'equip que encara no han entrat amb el seu compte
+    if (real) (t.members || []).filter(m => filled(m.name) && !m.uid && !hi.some(h => h && (h.includes(nn(m.name)) || nn(m.name).includes(h)))).forEach(m => l.push([nomBo(m.name), '', t, '']));
+    return l; }).sort((a, b) => String(a[0]).localeCompare(String(b[0]), 'ca'));
+  const sense = real ? ROSTER.filter(m => !G.teams.some(t => t.id === m.team)).map(m => [nomBo(m.name) || m.email, m.email || '', 'Sense equip'].concat(cap.map(() => ''))) : [];
+  return { al: [['Alumne', 'Correu', 'Equip'].concat(cap)].concat(al.map(([n, e, t, k]) => [n, e, projName(t)].concat(fila(t, k))), sense),
+    eq: [['Equip'].concat(cap)].concat(G.teams.map(t => [projName(t)].concat(fila(t)))),
+    ac: [['Codi', 'Activitat', 'RA', 'Pes (%)']].concat(G.acts.map(a => [a.c, a.n, a.ra, Number(a.w) || 0])) };
+}
+async function notesXlsx() {
+  const X = await loadXLSX(), o = notesAoa(), wb = X.utils.book_new();
+  [['Notes per alumne', o.al, [28, 30, 22]], ['Notes per equip', o.eq, [26]], ['Activitats', o.ac, [8, 60, 6, 8]]].forEach(([n, a, w]) => { const ws = X.utils.aoa_to_sheet(a);
+    ws['!cols'] = a[0].map((_, i) => ({ wch: w[i] || 7 })); ws['!autofilter'] = { ref: X.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: a.length - 1, c: a[0].length - 1 } }) }; X.utils.book_append_sheet(wb, ws, n); });
+  X.writeFile(wb, 'Notes - ' + (String(G.name || '').replace(/[^\p{L}\p{N} ._-]+/gu, ' ').replace(/ +/g, ' ').trim() || 'Grup') + '.xlsx');
+}
 function qGrid(v) {
   const acts = G.acts.filter(a => qRa === 'tot' || a.ra === qRa), RA = ['RA4', 'RA5'];
   const raAvg = ra => { const l = G.teams.map(t => raGradeAct(t, ra)).filter(r => r.nota !== null && r.nota !== undefined && r.nota !== ''), tot = G.teams.reduce((n, t) => n + raGradeAct(t, ra).total, 0), done = G.teams.reduce((n, t) => n + raGradeAct(t, ra).done, 0);
     return { avg: l.length ? l.reduce((n, r) => n + Number(r.nota), 0) / l.length : null, pc: tot ? Math.round(done / tot * 100) : 0 }; };
   v.innerHTML = `${head('Qualificació', 'Notes del grup', `<div class="rfilters" role="group" aria-label="Resultat d'aprenentatge">${[['tot', 'Totes'], ['RA4', 'RA4'], ['RA5', 'RA5']].map(([k, l]) => `<button type="button" class="${qRa === k ? 'on' : ''}" data-qra="${k}">${l}</button>`).join('')}</div>`)}
     <p class="intro muted">Toca <b>Avaluar</b> (o qualsevol lloc de la fila) per posar les notes a un equip. Si toques una nota concreta, vas directament a aquella activitat.</p>
-    ${G.teams.length ? `<div class="qbox qgridw"><div class="qscroll"><table class="qgrid"><thead><tr><th class="qtn">Equip</th>${RA.filter(r => qRa === 'tot' || qRa === r).map(r => `<th><span class="qra q${r.toLowerCase()}">${r}</span></th>`).join('')}${acts.map(a => `<th title="${esc(a.n)} · ${a.ra} · pes ${f1(a.w)} %">${esc(a.c)}</th>`).join('')}</tr></thead>
+    ${G.teams.length ? `<div class="row" style="margin:0 0 14px"><button type="button" class="btn ghost" id="qXls">${ico('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')}Baixar les notes en Excel</button></div><div class="qbox qgridw"><div class="qscroll"><table class="qgrid"><thead><tr><th class="qtn">Equip</th>${RA.filter(r => qRa === 'tot' || qRa === r).map(r => `<th><span class="qra q${r.toLowerCase()}">${r}</span></th>`).join('')}${acts.map(a => `<th title="${esc(a.n)} · ${a.ra} · pes ${f1(a.w)} %">${esc(a.c)}</th>`).join('')}</tr></thead>
       <tbody>${G.teams.map((t, i) => `<tr class="qrow" data-qr="${i}"><td class="qtn"><button type="button" class="qteam" data-qt="${i}" title="Posar les notes a ${esc(projName(t))}"><span class="qtnm">${esc(projName(t))}${repNew(t).length ? ' <span class="repdot" title="Respostes noves de l\'equip"></span>' : ''}</span><span class="qgo">Avaluar ${ico('<path d="M9 18l6-6-6-6"/>')}</span></button></td>${RA.filter(r => qRa === 'tot' || qRa === r).map(r => `<td><b class="qrav q${r.toLowerCase()}">${f1(raGradeAct(t, r).nota)}</b></td>`).join('')}${acts.map(a => { const g = t.grades[a.c] || {}; return `<td><button type="button" class="gchip ${gcls(g.nota)}" data-qc="${i}" data-qa="${esc(a.c)}" aria-label="${esc(projName(t))} · ${esc(a.c)}">${f1(g.nota)}</button></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
       <div class="qleg small muted"><span><i class="gchip g-hi"></i>9–10</span><span><i class="gchip g-ok"></i>7–8,9</span><span><i class="gchip g-mid"></i>5–6,9</span><span><i class="gchip g-low"></i>menys de 5</span><span><i class="gchip g-none"></i>sense nota</span></div></div>
     ${card('Com van els resultats d\'aprenentatge', pad(RA.map(r => { const x = raAvg(r); return `<div class="qbar"><span class="qra q${r.toLowerCase()}">${r}</span><i><u style="width:${x.pc}%;background:var(--tn-${r.toLowerCase()})"></u></i><span class="small muted">${x.avg === null ? 'encara sense notes' : 'mitjana ' + f1(x.avg)} · ${x.pc} % qualificat</span></div>`; }).join('')))}` : '<p class="muted">No hi ha cap equip.</p>'}`;
+  if ($('#qXls')) $('#qXls').onclick = async e => { const b = e.currentTarget; b.disabled = true; try { await notesXlsx(); toast('Notes baixades en Excel'); } catch (x) { console.warn(x); toast('No s\'ha pogut crear l\'Excel. Comprova la connexió i torna-ho a provar.'); } b.disabled = false; };
   v.querySelectorAll('[data-qra]').forEach(b => b.onclick = () => { qRa = b.dataset.qra; render(); });
   v.querySelectorAll('[data-qt]').forEach(b => b.onclick = () => { profTeam = +b.dataset.qt; qView = 'equip'; render(); window.scrollTo(0, 0); });
   // Tota la fila obre l'equip (les notes porten a la seva activitat)
@@ -5165,8 +5203,8 @@ function reportBody(t, forStudents) {
   return `<header class="rhead"><div class="rk">Projecte emprenedor · IPO II · RA4 i RA5</div><h1>${esc(projName(t))}</h1><div class="rmeta">${esc(G.name)}${t.data.idea.sector ? ' · ' + esc(sectorLabel(t.data.idea.sector)) : ''} · ${new Date().toLocaleDateString('ca-ES')}</div>
       ${logoImg(t.data.marca.logo, 'rlogo', 'Logo')}</header>
     <div class="rgrades"><div class="ra-ra4"><span>RA4</span><b class="${gcls(r4.nota)}">${f1(r4.nota)}</b></div><div class="ra-ra5"><span>RA5</span><b class="${gcls(r5.nota)}">${f1(r5.nota)}</b></div></div>
-    ${roles ? `<h2>Equip</h2><table class="rtab fin zebra"><thead><tr><th>Persona</th><th>Rols</th><th>Responsabilitats</th></tr></thead><tbody>${roles}</tbody></table>` : ''}
-    <h2>Resum de les qualificacions</h2><table class="rtab fin"><thead><tr><th>Codi</th><th>Activitat</th><th>RA</th><th class="n">Pes</th><th>Nivell</th><th class="n">Nota</th></tr></thead><tbody>${summary}</tbody></table>
+    ${roles ? `<h2>Equip</h2><div class="rtw"><table class="rtbl fin zebra"><thead><tr><th>Persona</th><th>Rols</th><th>Responsabilitats</th></tr></thead><tbody>${roles}</tbody></table></div>` : ''}
+    <h2>Resum de les qualificacions</h2><div class="rtw"><table class="rtbl fin"><thead><tr><th>Codi</th><th>Activitat</th><th>RA</th><th class="n">Pes</th><th>Nivell</th><th class="n">Nota</th></tr></thead><tbody>${summary}</tbody></table></div>
     ${t.evals && t.evals.comment ? `<p class="rcom"><b>Valoració general:</b> ${esc(t.evals.comment)}</p>` : ''}
     <h2>Feina i qualificació de cada activitat</h2>${acts}`;
 }
@@ -5179,16 +5217,16 @@ const REPORT_CSS = `:root{--ink:#111113;--muted:#6b6b72;--line:#e6e6ea;--soft:#f
 .rlogo{position:absolute;right:0;top:0;width:90px;height:90px;object-fit:contain}
 .rgrades{display:flex;gap:12px;margin:20px 0}.rgrades div{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.rgrades span{display:block;font-size:12px;color:var(--muted)}.rgrades b{font-size:26px}
 h2{font-size:18px;margin:28px 0 10px}h4{font-size:13px;margin:14px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.rtab{width:100%;border-collapse:collapse;font-size:13px}.rtab th,.rtab td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.rtab th{color:var(--muted);font-weight:500}.n{text-align:right;white-space:nowrap}
+.rtbl{width:100%;border-collapse:collapse;font-size:13px}.rtbl th,.rtbl td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}.rtbl th{color:var(--muted);font-weight:500}.n{text-align:right;white-space:nowrap}
 .rasum td{font-weight:600}
-.rtab{border:1px solid var(--line);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}.rtab thead th{background:#f3f3f5;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.rtbl{border:1px solid var(--line);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden}.rtbl thead th{background:#f3f3f5;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
 .t-ra4 td{background:#f6f8fc}.t-ra5 td{background:#f8f6fb}.rasec td{font-weight:700;font-size:12px;letter-spacing:.03em}.t-ra4.rasec td{background:#e3e9f5;color:#3a5a8c}.t-ra5.rasec td{background:#ebe7f3;color:#5a4b85}
 .t-ra4.rasum td{background:#dce6ff}.t-ra5.rasum td{background:#e8dcfa}
 .gchip{display:inline-block;min-width:44px;text-align:center;border-radius:8px;padding:2px 8px;font-weight:700}
 .g-hi{background:#dcf5e7;color:#13804a}.g-ok{background:#e0f2f1;color:#0f766e}.g-mid{background:#fff1d6;color:#a85f00}.g-low{background:#fde3e1;color:#b3261e}.g-none{background:#f0f0f2;color:#6b6b72}
 .rnote.g-hi,.rnote.g-ok,.rnote.g-mid,.rnote.g-low,.rnote.g-none{background:none;border-radius:0}.rnote.g-hi{color:#13804a}.rnote.g-ok{color:#0f766e}.rnote.g-mid{color:#a85f00}.rnote.g-low{color:#b3261e}
-.rgrades b.g-hi,.rgrades b.g-ok,.rgrades b.g-mid,.rgrades b.g-low,.rgrades b.g-none{background:none}.rgrades .ra-ra4{border-top:4px solid #2d5bea}.rgrades .ra-ra5{border-top:4px solid #7a4fb0}
-.ract.ra-ra4{border-left:4px solid #2d5bea}.ract.ra-ra5{border-left:4px solid #7a4fb0}
+.rgrades b.g-hi,.rgrades b.g-ok,.rgrades b.g-mid,.rgrades b.g-low,.rgrades b.g-none{background:none}.rgrades .ra-ra4{background:#EEF3FF;border-color:transparent}.rgrades .ra-ra5{background:#F5EFFD;border-color:transparent}
+
 .tagauto{display:inline-block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;background:#f0f0f2;color:#6b6b72;border-radius:6px;padding:1px 6px;vertical-align:1px}
 .zebra tbody tr:nth-child(even) td{background:#fafafb}
 .ract{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;page-break-inside:avoid}
@@ -5203,8 +5241,8 @@ function rubRep(g) { const r = rubUsed(g); if (!r) return '';
   // Part individual: el professor veu tots els alumnes; cada alumne, només la seva
   const stu = typeof CLOUD !== 'undefined' && CLOUD && ME && !ME.isProf, per = (Array.isArray(g.ind) ? g.ind : []).filter(x => !stu || x.k === ME.uid), ic = r.crit.filter(c => c.ind);
   const lv = x => typeof x === 'number' ? LVL_NAMES[x] + ' (' + x + ')' : '—';
-  return `<table class="rtab rrub"><tbody>${r.crit.map(c => `<tr><td>${esc(c.t)}</td><td>${c.ind && Array.isArray(g.ind) ? 'individual' : lv(g.rl[c.k])}</td></tr>`).join('')}</tbody></table>`
-    + (per.length && ic.length ? `<table class="rtab rrub"><tbody>${per.map(x => `<tr><td><b>${esc(x.n)}</b>${ic.map(c => `<br><span class="small">${esc(c.t)}: ${lv(((g.ri || {})[x.k] || {})[c.k])}</span>`).join('')}</td><td>Nota individual: <b>${f1(x.nota)}</b></td></tr>`).join('')}</tbody></table>` : ''); }
+  return `<table class="rtbl rrub"><tbody>${r.crit.map(c => `<tr><td>${esc(c.t)}</td><td>${c.ind && Array.isArray(g.ind) ? 'individual' : lv(g.rl[c.k])}</td></tr>`).join('')}</tbody></table>`
+    + (per.length && ic.length ? `<table class="rtbl rrub"><tbody>${per.map(x => `<tr><td><b>${esc(x.n)}</b>${ic.map(c => `<br><span class="small">${esc(c.t)}: ${lv(((g.ri || {})[x.k] || {})[c.k])}</span>`).join('')}</td><td>Nota individual: <b>${f1(x.nota)}</b></td></tr>`).join('')}</tbody></table>` : ''); }
 function reportText(t) {
   const r4 = raGradeAct(t, 'RA4'), r5 = raGradeAct(t, 'RA5');
   let x = `INFORME · ${projName(t)}\nRA4: ${f1(r4.nota)} · RA5: ${f1(r5.nota)}\n`;
@@ -6216,7 +6254,7 @@ async function subLink(id, c) {
 async function subGroups() {
   const cs = (await FB.list('subs', ['used', '==', USER.email])).filter(c => subLive(c)), out = [];
   for (const c of cs) { await subLink(c.id, c);
-    (await Promise.all(c.gids.map(g => FB.get('groups/' + g).then(x => x && Object.assign({}, x, { id: g, sub: { by: c.by, byName: c.byName, from: c.from, to: c.to } })).catch(() => null)))).forEach(x => { if (x && !out.some(y => y.id === x.id)) out.push(x); }); }
+    (await Promise.all(c.gids.map(g => FB.get('groups/' + g).then(x => x && Object.assign({}, x, { id: g, sub: { by: c.by, byName: c.byName, from: c.from, to: c.to, note: c.note || '' } })).catch(() => null)))).forEach(x => { if (x && !out.some(y => y.id === x.id)) out.push(x); }); }
   return out;
 }
 // Fer servir un codi. Torna { ok } o { err }
@@ -6258,12 +6296,14 @@ async function subView(msg) {
   const row = c => { const [k, l] = st(c), end = now >= c.to; return `<div class="subrow" data-sid="${esc(c.id)}"><div class="subtop"><code>${esc(subFmt(c.id))}</code><span class="wsbadge ${k}">${l}</span></div>
       <p class="small">Del <b>${fmtDay(c.from)}</b> al <b>${fmtDay(c.to - 1)}</b> · ${c.gids.map(g => esc(nm(g))).join(', ')}</p>
       <p class="small muted">${c.used ? `El fa servir <b>${esc(c.usedName || c.used)}</b> (${esc(c.used)}) des del ${fmtDay(c.usedAt)}.` : end ? 'No l\'ha fet servir ningú.' : 'Encara no l\'ha fet servir ningú.'}</p>
-      <div class="row">${!c.used && !end ? '<button type="button" class="btn small" data-scopy>Copiar el missatge</button>' : ''}<button type="button" class="btn ghost small" data-sdate>Canviar la data de fi</button><button type="button" class="btn ghost small" data-sdel>${end ? 'Esborrar' : 'Anul·lar el codi'}</button></div><div data-sbox></div></div>`; };
+      ${filled(c.note) ? `<p class="small subnt">${esc(c.note)}</p>` : ''}
+      <div class="row">${!c.used && !end ? '<button type="button" class="btn small" data-scopy>Copiar el missatge</button>' : ''}<button type="button" class="btn ghost small" data-sdate>Canviar la data de fi</button>${end ? '' : `<button type="button" class="btn ghost small" data-snote>${filled(c.note) ? 'Editar la nota' : 'Afegir una nota'}</button>`}<button type="button" class="btn ghost small" data-sdel>${end ? 'Esborrar' : 'Anul·lar el codi'}</button></div><div data-sbox></div></div>`; };
   v.innerHTML = `${msg ? `<div class="notice info">${msg}</div>` : ''}${head('IPO Emprèn', 'Substituts')}
     <p class="intro muted">Si has de faltar uns dies, crea un codi i dona'l a qui coordini la substitució. El substitut l'escriu amb el seu compte de l'institut i pot portar els teus grups: corregir, posar notes i obrir apartats. No pot esborrar els grups, i l'accés s'acaba sol el dia que triïs.</p>
     ${bad ? '<div class="notice">No s\'han pogut carregar els codis. Comprova la connexió i torna a carregar la pàgina.</div>' : ''}
     ${gs.length ? card('Crear un codi', pad(`<div class="pfield"><span class="lb">Grups que portarà el substitut</span>${gs.map(g => `<label class="ckrow"><input type="checkbox" data-sg="${esc(g.id)}" checked> ${esc(g.name)}</label>`).join('')}</div>
       <div class="subdates"><div class="pfield"><label for="sbF">Primer dia</label><input type="date" id="sbF" min="${today}" max="${max}" value="${today}"></div><div class="pfield"><label for="sbT">Últim dia</label><input type="date" id="sbT" min="${today}" max="${max}"></div></div>
+      <div class="pfield"><label for="sbN">Nota per al substitut (opcional)</label><div class="help">La veurà en entrar. Per exemple: per on aneu, què toca cada setmana i a qui pot preguntar.</div><textarea id="sbN" rows="4" maxlength="3000">${esc((cs.find(c => c.note) || {}).note || '')}</textarea></div>
       <p class="small muted">Cada codi serveix per a una sola persona. Si pot ser que canviï el substitut, crea'n un altre de recanvi.</p><div id="scMsg"></div><div class="row"><button type="button" class="btn" id="scGo">Crear el codi</button></div>`)) : bad ? '' : '<p class="muted">Encara no has creat cap grup, i només qui ha creat un grup en pot donar un codi.</p>'}
     ${cs.length ? card('Els teus codis', pad(`<div class="sublist">${cs.map(row).join('')}</div>`)) : ''}
     ${subUseCard()}`;
@@ -6273,7 +6313,7 @@ async function subView(msg) {
     if (!gids.length) return bad('Marca almenys un grup.'); if (!f || !t) return bad('Tria el primer i l\'últim dia de la substitució.');
     if (t < f) return bad('L\'últim dia no pot ser abans del primer.'); if (t < today) return bad('L\'últim dia ja ha passat.'); if (t > max) return bad(`Les dades dels grups s'esborren el ${fmtDay(nextExpiry())}: tria un dia anterior.`);
     go.disabled = true; const id = subNew();
-    try { await FB.set('subs/' + id, { uid: USER.uid, by: USER.email, byName: String(USER.name || '').slice(0, 150), gids, from: dayIni(f), to: dayEnd(t), at: Date.now(), used: '', usedName: '', usedAt: 0, expiresAt: { __ts: nextExpiry() } });
+    try { await FB.set('subs/' + id, { uid: USER.uid, by: USER.email, byName: String(USER.name || '').slice(0, 150), gids, from: dayIni(f), to: dayEnd(t), at: Date.now(), used: '', usedName: '', usedAt: 0, note: $('#sbN').value.trim(), expiresAt: { __ts: nextExpiry() } });
       subView(`<b>Codi creat: ${subFmt(id)}</b>. Prem «Copiar el missatge» i envia'l a qui coordini la substitució.`); }
     catch (e) { console.warn(e); bad(/permission/i.test(String(e && (e.code || e.message))) ? 'Només el professorat autoritzat pot crear codis.' : 'No s\'ha pogut crear el codi. Torna-ho a provar.'); } };
   v.querySelectorAll('.subrow').forEach(r => { const c = cs.find(x => x.id === r.dataset.sid), box = r.querySelector('[data-sbox]'), q = x => r.querySelector(x);
@@ -6282,6 +6322,9 @@ async function subView(msg) {
       box.querySelector('[data-no]').onclick = () => { box.innerHTML = ''; };
       box.querySelector('[data-ok]').onclick = async e => { const d = box.querySelector('input').value; if (!d || d < isoDay(Math.max(c.from, now)) || d > max) return toast('Tria un dia vàlid.'); e.target.disabled = true;
         try { await FB.update('subs/' + c.id, { to: dayEnd(d), expiresAt: { __ts: nextExpiry() } }); subView('Data de fi actualitzada.'); } catch (x) { console.warn(x); e.target.disabled = false; toast('No s\'ha pogut desar.'); } }; };
+    if (q('[data-snote]')) q('[data-snote]').onclick = () => { box.innerHTML = `<textarea rows="5" maxlength="3000" style="margin-top:12px" aria-label="Nota per al substitut">${esc(c.note || '')}</textarea><div class="row"><button type="button" class="btn small" data-ok>Desar</button><button type="button" class="btn ghost small" data-no>Cancel·lar</button></div>`;
+      box.querySelector('[data-no]').onclick = () => { box.innerHTML = ''; };
+      box.querySelector('[data-ok]').onclick = async e => { e.target.disabled = true; try { await FB.update('subs/' + c.id, { note: box.querySelector('textarea').value.trim() }); subView('Nota desada.'); } catch (x) { console.warn(x); e.target.disabled = false; toast('No s\'ha pogut desar.'); } }; };
     q('[data-sdel]').onclick = () => { box.innerHTML = `<div class="notice" style="margin-top:12px">${now >= c.to ? 'Vols esborrar aquest codi de la llista?' : c.used ? `<b>${esc(c.usedName || c.used)}</b> perdrà l'accés als teus grups ara mateix. La feina que hi hagi fet es conserva.` : 'Aquest codi deixarà de funcionar.'} <button type="button" class="btn small" data-ok>${now >= c.to ? 'Sí, esborrar' : 'Sí, anul·lar'}</button> <button type="button" class="btn ghost small" data-no>Cancel·lar</button></div>`;
       box.querySelector('[data-no]').onclick = () => { box.innerHTML = ''; };
       box.querySelector('[data-ok]').onclick = async e => { e.target.disabled = true; try { await FB.del('subs/' + c.id); subView(now >= c.to ? 'Codi esborrat.' : 'Codi anul·lat.'); } catch (x) { console.warn(x); e.target.disabled = false; toast('No s\'ha pogut anul·lar.'); } }; }; });
@@ -7226,7 +7269,7 @@ function exampleGroup() {
   w.grades = {};
   w.updated = ago(0);
 
-  const keys = PROG.map(x => x.k), sendAll = (tm, ks, at) => { tm.data._meta = { sent: {} }; ks.forEach(k => { tm.data._meta.sent[k] = { at, h: secHash(tm, k) }; }); };
+  const keys = PROG.map(x => x.k), sendAll = (tm, ks, at) => { tm.data._meta = { sent: {} }; ks.filter(k => sec(k) && secState(tm, sec(k)) !== 'none').forEach(k => { tm.data._meta.sent[k] = { at, h: secHash(tm, k) }; }); };
   sendAll(t, keys, ago(1));
   sendAll(u, keys.filter(k => !['p7', 'pitch', 'marca'].includes(k)), ago(2));
   sendAll(w, keys.filter(k => ['equip', 'idea', 'empatia', 'entrevistes', 'definir', 'prototip', 'micro', 'pestel', 'dafo', 'lean'].includes(k)), ago(0));
@@ -7265,7 +7308,7 @@ function suggest(t, r) {
 function raGrade(t, ra) { const rows = RUBRIC.filter(r => r.ra === ra), ls = rows.map(r => t.evals.levels[r.id]); if (ls.some(x => x === undefined)) return null; return ls.reduce((a, b) => a + b, 0) / rows.length / 4 * 10; }
 const fmt1 = x => x === null ? '—' : x.toLocaleString('ca-ES', { maximumFractionDigits: 1 });
 // Pestanyes d'equips (com a Revisió) i filtre d'activitats, per mirar-ho d'un en un
-function teamTabs() { return `<div class="rtabs" role="tablist" aria-label="Equips">${G.teams.map((x, i) => { const pr = Math.round(progress(x) * 100); return `<button type="button" class="rtab ${i === profTeam ? 'on' : ''}" data-rt="${i}"><b>${esc(projName(x))}${repNew(x).length ? ' <span class="repdot" title="Respostes noves de l\'equip"></span>' : ''}</b><i><u style="width:${pr}%"></u></i><em>${pr}%</em></button>`; }).join('')}</div>`; }
+function teamTabs() { return `<div class="rtabs" role="group" aria-label="Equips">${G.teams.map((x, i) => { const pr = Math.round(progress(x) * 100); return `<button type="button" class="rtab ${i === profTeam ? 'on' : ''}" aria-pressed="${i === profTeam}" data-rt="${i}"><b>${esc(projName(x))}${repNew(x).length ? ' <span class="repdot" title="Respostes noves de l\'equip"></span>' : ''}</b><i><u style="width:${pr}%"></u></i><em>${pr}%</em></button>`; }).join('')}</div>`; }
 function bindTeamTabs(v) { v.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { profTeam = +b.dataset.rt; render(); }); }
 const actPills = (cur, extra) => `<div class="rfilters actf" role="group" aria-label="Activitat">${extra.concat(G.acts.map(a => [a.c, a.c, a.n])).map(([k, l, ti]) => `<button type="button" class="${cur === k ? 'on' : ''}" data-af="${esc(k)}"${ti ? ` title="${esc(ti)}"` : ''}>${esc(l)}</button>`).join('')}</div>`;
 let qAct = null, infAct = 'resum', qView = 'grup', qRa = 'tot'; // activitat que es mira a Qualificació i a Informes; qView: graella del grup o fitxa d'un equip
@@ -7276,6 +7319,23 @@ function bindTeamSel() { const s = $('#teamSel'); if (s) s.onchange = e => { pro
 const teamNames = t => (CLOUD && ROSTER.length ? ROSTER.filter(m => m.team === t.id).map(m => nomBo(m.name) || m.email) : t.members.map(m => nomBo(m.name))).filter(Boolean).sort((a, b) => a.localeCompare(b, 'ca'));
 const SQ_COL = ['#FFD23F', '#FFB0D0', '#9BE7D9', '#C9BCFF', '#B9D0FF', '#FFC9A8', '#BDEBC9'];
 let sSort = 'ordre', sRev = false; // ordre de la llista d'equips a Seguiment i si es veu la llista d'apartats per revisar
+// El que un equip té ara per fer: primer el que ha de millorar i, si no, el primer apartat obert sense acabar que encara no ha enviat
+const pendent = (t, s) => access(s.k) === 'open' && secOv(t, s.k) !== 'x' && (milPending(t, s) || !['sent', 'correcte'].includes(workState(t, s)));
+const nextFor = t => PROG.find(s => access(s.k) === 'open' && milPending(t, s)) || PROG.find(s => pendent(t, s) && secState(t, s) !== 'done');
+// Resum per al substitut: la nota del docent, què s'està treballant, què hi ha per corregir i les dates que s'acosten
+function subSum(c) {
+  const N = G.teams.length, today = todayISO(), fi = isoDay(c.to - 1), lim = isoAdd(today, 21) < fi ? isoAdd(today, 21) : fi, day = iso => new Date(iso + 'T12:00').toLocaleDateString('ca-ES', { day: 'numeric', month: 'short' });
+  const bt = (ti, k, a, b) => `<button type="button" class="pd-i" data-pt="${ti}" data-pk="${esc(k)}"><span class="pd-t">${a}</span><span class="pd-d">${b}</span></button>`, buit = t => `<p class="small muted">${t}</p>`;
+  const toca = PROG.map(s => ({ s, l: G.teams.map((t, i) => pendent(t, s) ? i : -1).filter(i => i >= 0) })).filter(x => x.l.length);
+  const rev = G.teams.flatMap((t, ti) => PROG.filter(s => workState(t, s) === 'sent').map(s => ({ ti, t, s, at: (sentOf(t, s.k) || {}).at || 0 }))).sort((a, b) => a.at - b.at), reps = G.teams.reduce((n, t) => n + repNew(t).length, 0);
+  const ev = PROG.flatMap(s => { const a = (G.access || {})[s.k] || {}; return [a.state === 'closed' && a.from ? [a.from, 'S\'obre a l\'alumnat', s] : 0, a.due ? [a.due, 'Data límit', s] : 0, a.until ? [a.until, 'Últim dia per enviar-ho', s] : 0]; }).filter(x => x && x[0] >= today && x[0] <= lim).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const blk = (t, h) => `<div class="sbk"><h3>${t}</h3>${h}</div>`;
+  return card('Resum per a la substitució', pad(`${filled(c.note) ? `<div class="sbnote"><b>Nota de ${esc(c.byName || c.by)}</b><p>${esc(c.note)}</p></div>` : ''}<div class="sbks">
+    ${blk('Què estan treballant', toca.length ? `<div class="pd-l">${toca.map(x => bt(x.l[0], x.s.k, `<b>${esc(x.s.l)}</b>`, `${x.l.length === N ? 'cap equip no l\'ha enviat' : `falta${x.l.length > 1 ? 'n' : ''} ${x.l.length} de ${N} equips`}`)).join('')}</div>` : buit('Cap equip no té feina oberta. Pots obrir l\'apartat següent a «Obertura».'))}
+    ${blk(`Per corregir · ${rev.length}`, rev.length ? `<div class="pd-l">${rev.slice(0, 6).map(x => bt(x.ti, x.s.k, `<b>${esc(projName(x.t))}</b> · ${esc(x.s.l)}`, x.at ? 'enviat ' + fmtDay(x.at) : '')).join('')}</div>${rev.length > 6 ? buit(`I ${rev.length - 6} més: prem «Per revisar» aquí sota per veure'ls tots.`) : ''}` : buit('No hi ha res per corregir.'))}
+    ${blk('Dates que s\'acosten', ev.length ? `<ul class="sbev">${ev.map(([d, l, s]) => `<li><b>${day(d)}</b><span>${l}: ${esc(s.l)}</span></li>`).join('')}</ul>${ev.some(x => x[1][0] === 'Ú') ? buit('Si un equip no ho envia abans de l\'últim dia, l\'activitat queda amb un 0.') : ''}` : buit(`Cap data marcada fins al ${day(lim)}.`))}</div>
+    ${reps ? `<p class="small"><b>${reps === 1 ? 'Hi ha 1 resposta' : `Hi ha ${reps} respostes`} dels equips sense llegir.</b> Les trobaràs a la campaneta de dalt.</p>` : ''}`));
+}
 function vSeguiment(v) {
   const groups = SECS.filter(g => g[0] !== 'lliura').map(g => [g[0], g[1], g[3].map(([k]) => sec(k)).filter(s => s.p)]).filter(g => g[2].length);
   const nT = G.teams.length, nAl = G.teams.reduce((a, t) => a + t.members.length, 0), avg = nT ? G.teams.reduce((a, t) => a + progress(t), 0) / nT : 0;
@@ -7287,7 +7347,7 @@ function vSeguiment(v) {
   else if (sSort === 'alfa') ord.sort((a, b) => projName(TT(a)).localeCompare(projName(TT(b)), 'ca'));
   const rows = ord.map(i => { const t = G.teams[i], m = t.data.marca, logo = logoSrc(m.logo), rev = wsN(t, 'sent'), mil = wsN(t, 'millorar');
     const ini = projName(t).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-    const nx = PROG.find(s => access(s.k) === 'open' && secState(t, s) !== 'done');
+    const nx = nextFor(t);
     const bars = groups.map(([gk, gl, ss]) => { if (ss.every(s => access(s.k) === 'closed')) return `<span class="sb" data-g="${gk}"><i class="x" title="${esc(gl)}: tancat"></i>${ico(GICONS[gk])}</span>`;
       const p = ss.reduce((a, s) => { const [d, n] = s.p(t); return a + Math.min(1, d / n); }, 0) / ss.length; return `<span class="sb" data-g="${gk}"><i style="--p:${Math.round(p * 100)}%" title="${esc(gl)}: ${Math.round(p * 100)} %"></i>${ico(GICONS[gk])}</span>`; }).join('');
     return `<div class="srow"><button type="button" class="sedit" data-ed="${i}" aria-label="Editar l'equip ${esc(projName(t))}" aria-expanded="${edTeam === i}" title="Editar l'equip">${ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}</button><button type="button" class="stm" data-rev="${i}"><span class="swho"><span class="ssq" style="background:${SQ_COL[i % SQ_COL.length]}">${logo ? logoImg(m.logo, '', '') : esc(ini)}</span><span style="min-width:0"><b>${esc(projName(t))}</b>${(() => { const ns = teamNames(t); return `<small class="smem">${ns.length ? ns.map(n => `<span>${esc(n)}</span>`).join('') : '<span>Encara sense alumnes</span>'}</small>`; })()}</span></span>
@@ -7296,6 +7356,7 @@ function vSeguiment(v) {
       <span class="snx"><small>${nx ? 'Ara han de fer' : 'Apartats oberts'}</small>${nx ? esc(nx.l) : PROG.some(s => access(s.k) === 'open') ? '✓ Tot fet' : 'Cap apartat obert'}<small class="snx-n" title="Nota actual de l'equip amb les notes que ja has posat">Nota: <span>RA4 <b>${f1(raGradeAct(t, 'RA4').nota)}</b></span> · <span>RA5 <b>${f1(raGradeAct(t, 'RA5').nota)}</b></span></small></span></button>${edTeam === i ? edPanel(t, i) : ''}</div>`; }).join('');
   v.innerHTML = `<section class="shead"><div class="sttl"><p>${esc(G.name)} · Projecte emprenedor RA4 i RA5</p><h1>Seguiment</h1></div>
       <div class="snums">${[['equips', nT, 'Equips', 'Anar a la llista d\'equips', '', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', 'Veure la llista'], ['alumnes', nAl, 'Alumnes', 'Veure la llista d\'alumnes del grup', '', '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a6 6 0 0 0-4-5.6"/>', 'Gestionar l\'alumnat'], ['prog', Math.round(avg * 100) + ' %', 'Progrés mitjà', 'Ordenar els equips de menys a més progrés', '', '<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/>', ''], ['rev', nRev, 'Per revisar', 'Veure tots els apartats per revisar', nRev ? 'hot' : '', '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', nRev ? 'Revisa-ho ara' : 'Tot revisat']].map(([k, n, l, tt, c, ic, m]) => `<div class="${c}" role="button" tabindex="0" data-sn="${k}" title="${tt}"${k === 'rev' ? ` aria-expanded="${sRev}"` : ''}><span class="snh">${l}<span class="sni">${ico(ic)}</span></span><b>${n}</b>${k === 'prog' ? `<span class="snbar"><span style="width:${Math.round(avg * 100)}%"></span></span>` : `<small>${m}<i aria-hidden="true">→</i></small>`}</div>`).join('')}</div></section>
+    ${ME && ME.sub ? subSum(ME.sub) : ''}
     ${sRev ? `<div id="sRevBox">${card(`Apartats per revisar · ${nRev}`, pad(pendL.length ? `<p class="small muted">Tots els apartats que els equips han enviat i encara no has revisat, del més antic al més nou. Toca'n un per obrir-lo.</p><div class="pd-l">${pendL.map(x => `<button type="button" class="pd-i" data-pt="${x.ti}" data-pk="${esc(x.k)}"><span class="pd-t"><b>${esc(x.team)}</b> · ${esc(x.l)}</span><span class="pd-d">${x.at ? 'enviat ' + fmtDay(x.at) : ''}</span></button>`).join('')}</div>` : '<p class="muted" style="margin:0">No hi ha cap apartat per revisar. Quan un equip n\'enviï un, sortirà aquí.</p>'))}</div>` : ''}
     ${G.example ? '<div class="notice info">Aquestes són dades d\'exemple. Tria «Alumne» a la barra de l\'esquerra per veure què fa l\'alumnat, o crea el teu grup a «Configuració».</div>' : ''}
     ${G.teams.length ? `<div class="stools"><div class="sleg" aria-label="Blocs del projecte">${groups.map(([gk, gl]) => `<span data-g="${gk}">${ico(GICONS[gk])}${esc(gl)}</span>`).join('')}</div>
@@ -7316,7 +7377,7 @@ function vSeguiment(v) {
       if (k === 'prog' && G.teams.length > 1) { sSort = 'prog'; rr(); toast('Equips ordenats de menys a més progrés.'); }
       toList(); };
     b.onclick = f; b.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); f(); } }; });
-  v.querySelectorAll('#sRevBox [data-pk]').forEach(b => b.onclick = () => { profTeam = +b.dataset.pt; revFilter = 'tots'; revK = b.dataset.pk; go('revisio'); const l = $('.rlayout'); if (l) l.scrollIntoView({ block: 'start' }); });
+  v.querySelectorAll('#sRevBox [data-pk],.sbks [data-pk]').forEach(b => b.onclick = () => { profTeam = +b.dataset.pt; revFilter = 'tots'; revK = b.dataset.pk; go('revisio'); const l = $('.rlayout'); if (l) l.scrollIntoView({ block: 'start' }); });
   v.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { edTeam = edTeam === +b.dataset.ed ? -1 : +b.dataset.ed; rr(); });
   $('#sAdd').onclick = () => { edTeam = addTeam(); render(); toast('Equip afegit. Ja el pots editar.'); const p = $('.sedpanel'); if (p) p.scrollIntoView({ block: 'center' }); };
   const P = $('.sedpanel'); if (!P) return; const t = G.teams[edTeam], i = edTeam;
@@ -7398,7 +7459,7 @@ function vRevisio(v) {
   // L'apartat que es mira: les respostes noves queden llegides. Mentre s'hi és, continuen marcades «Nova» (REV_SEEN guarda l'anterior)
   if (revK && repNew(t).some(x => x.k === revK)) { const vs = t.review._vist = isObj(t.review._vist) ? t.review._vist : {}; REV_SEEN = { [t.id + revK]: Number(vs[revK]) || 0 }; vs[revK] = Date.now(); save(); setTimeout(bellUpdate, 0); }
   else if (!((t.id + revK) in REV_SEEN)) REV_SEEN = {};
-  const tabs = G.teams.map((x, i) => { const pr = Math.round(progress(x) * 100); return `<button type="button" class="rtab ${i === profTeam ? 'on' : ''}" data-rt="${i}"><b>${esc(projName(x))}${repNew(x).length ? ' <span class="repdot" title="Respostes noves de l\'equip"></span>' : ''}</b><i><u style="width:${pr}%"></u></i><em>${pr}%</em></button>`; }).join('');
+  const tabs = G.teams.map((x, i) => { const pr = Math.round(progress(x) * 100); return `<button type="button" class="rtab ${i === profTeam ? 'on' : ''}" aria-pressed="${i === profTeam}" data-rt="${i}"><b>${esc(projName(x))}${repNew(x).length ? ' <span class="repdot" title="Respostes noves de l\'equip"></span>' : ''}</b><i><u style="width:${pr}%"></u></i><em>${pr}%</em></button>`; }).join('');
   const cards = list.filter(s => s.k === revK).map(s => {
     const rv = t.review[s.k] || {}, ss = secState(t, s), [d, n] = s.p(t), w = ws(s), se = sentOf(t, s.k);
     return `<section class="rcard st-${w}" id="rv-${s.k}" data-g="${s.g}">
@@ -7415,7 +7476,7 @@ function vRevisio(v) {
       </footer></section>`;
   }).join('') + pager || `<div class="notice info">No hi ha cap apartat amb aquest filtre.${revHide && PROG.some(s => show(s) && hideN(s)) ? ' Els apartats sense fer estan amagats.' : ''}</div>`;
   v.innerHTML = `${filled(t.data.marca.nom) ? '' : head(`Revisió dels projectes${teamNames(t).length ? ' · ' + teamNames(t).map(esc).join(', ') : ''}`, esc(projName(t)))}
-    <div class="rtabs" role="tablist" aria-label="Equips">${tabs}</div>
+    <div class="rtabs" role="group" aria-label="Equips">${tabs}</div>
     <div class="rsum">
       <div class="rsum-i sent"><b>${cnt('sent')}</b><span>enviats per revisar</span></div>
       <div class="rsum-i edit"><b>${cnt('edit')}</b><span>en edició</span></div>

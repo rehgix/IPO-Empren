@@ -84,7 +84,7 @@ async function check(page, width, where) {
       let db = '{}'; const desa = async () => { db = await a.page.evaluate(() => JSON.stringify(DB)); };
       const P = { uid: 'u1', email: 'prof@biada.net', name: 'Sergi Prova' }, S = { uid: 'u7', email: 'subst@biada.net', name: 'Berta Substituta' };
       await obre(P, '#substituts');
-      await a.page.evaluate(() => { const d = new Date(Date.now() + 5 * 864e5); document.querySelector('#sbT').value = d.toISOString().slice(0, 10); document.querySelector('#scGo').click(); }); await a.page.waitForTimeout(600); if (process.env.SHOT) await a.page.screenshot({ path: `${process.env.SHOT}/codi-${width}.png`, fullPage: true });
+      await a.page.evaluate(() => { const d = new Date(Date.now() + 5 * 864e5); document.querySelector('#sbT').value = d.toISOString().slice(0, 10); document.querySelector('#sbN').value = 'Aneu per l\'apartat del Canvas.\nDubtes: departament de FOL.'; document.querySelector('#scGo').click(); }); await a.page.waitForTimeout(600); if (process.env.SHOT) await a.page.screenshot({ path: `${process.env.SHOT}/codi-${width}.png`, fullPage: true });
       await check(a.page, width, 'codi creat'); pages++;
       const code = await a.page.evaluate(() => (Object.keys(DB).find(k => k.startsWith('subs/')) || '').slice(5));
       if (!/^[A-Z2-9]{12}$/.test(code)) fail(`${width}px substitució`, 'no s\'ha creat el codi');
@@ -92,11 +92,20 @@ async function check(page, width, where) {
       if (process.env.SHOT) await a.page.screenshot({ path: `${process.env.SHOT}/tauler-${width}.png` });
       await check(a.page, width, 'tauler del substitut'); pages++;
       if (!(await a.page.$('.gcard[data-gid="g1"]'))) fail(`${width}px substitució`, 'el grup no surt al tauler del substitut');
-      await desa(); await obre(S, '#g=g1'); const r = await a.page.evaluate(() => ({ prof: document.body.classList.contains('is-prof'), bar: /Substitució/.test(document.querySelector('#tbGrp').innerText), profs: DB['groups/g1'].profs.join() }));
+      // Un apartat obert amb dates i la resta tancats, perquè el resum tingui contingut
+      await a.page.evaluate(() => { const g = DB['groups/g1'], c = JSON.parse(g.cfg || '{}'), d = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10); c.accV = 1; c.access = { idea: { state: 'open', from: '', due: d(2), until: d(4) }, lean: { state: 'closed', from: d(3) } }; g.cfg = JSON.stringify(c); });
+      await desa(); await obre(S, '#g=g1'); const r = await a.page.evaluate(() => ({ prof: document.body.classList.contains('is-prof'), bar: /Substitució/.test(document.querySelector('#tbGrp').innerText), nota: /Aneu per l'apartat del Canvas/.test(document.querySelector('#view').innerText), resum: /Què estan treballant/.test(document.querySelector('#view').innerText), profs: DB['groups/g1'].profs.join() }));
       if (!r.prof || !r.bar) fail(`${width}px substitució`, 'el substitut no entra al grup com a docent');
+      if (!r.nota || !r.resum) fail(`${width}px substitució`, 'no surt el resum amb la nota per al substitut');
       if (r.profs !== 'prof@biada.net') fail(`${width}px substitució`, 'el substitut ha quedat a la llista de professors: ' + r.profs);
       if (process.env.SHOT) await a.page.screenshot({ path: `${process.env.SHOT}/grup-${width}.png` });
       await check(a.page, width, 'grup del substitut'); pages++;
+      await a.page.evaluate(() => document.querySelector('.sbks [data-pk]').click()); await a.page.waitForTimeout(300);
+      if (!(await a.page.$('.rlayout'))) fail(`${width}px substitució`, 'tocar un apartat del resum no obre la revisió');
+      // Notes en Excel
+      await a.page.evaluate(() => document.querySelector('[data-ptab="qualificacio"]').click()); await a.page.waitForTimeout(300);
+      const dl = a.page.waitForEvent('download', { timeout: 8000 }).catch(() => null); await a.page.evaluate(() => document.querySelector('#qXls').click()); const d = await dl;
+      if (!d) fail(`${width}px notes`, 'no es baixa l\'Excel de notes'); else if (process.env.SHOT) { console.log(d.suggestedFilename()); await d.saveAs(`${process.env.SHOT}/notes-g1.xlsx`); }
       await a.page.evaluate(c => { DB['subs/' + c].to = Date.now() - 1; }, code); await desa(); await obre(S, '#g=g1');
       if (!/ha acabat/.test(await a.page.evaluate(() => document.querySelector('#view').innerText))) fail(`${width}px substitució`, 'un codi caducat encara deixa entrar');
       await a.page.close(); }

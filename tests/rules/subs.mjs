@@ -26,7 +26,7 @@ await t('un alumne no pot crear codis', no(setDoc(doc(alu, 'subs', EVIL), code({
 await t('no es pot crear un codi en nom d\'un altre', no(setDoc(doc(coprof, 'subs', EVIL), code())));
 await t('no val un codi curt', no(setDoc(doc(prof, 'subs', 'ABC'), code())));
 await t('el professor crea un codi', si(setDoc(doc(prof, 'subs', CODE), code())));
-await t('i un altre que comença més endavant', si(setDoc(doc(prof, 'subs', FUT), code({ from: now + H }))));
+await t('i un altre que comença més endavant', si(setDoc(doc(prof, 'subs', FUT), code({ from: now + H, note: 'Hola' }))));
 // Llistar
 await t('ningú no pot llistar tots els codis', no(getDocs(collection(alu, 'subs'))));
 await t('ni els codis d\'un professor', no(getDocs(query(collection(alu, 'subs'), where('uid', '==', 'prof')))));
@@ -71,6 +71,9 @@ await t('un codi que encara no ha començat es pot fer servir', si(updateDoc(doc
 await t('i apuntar-se al grup', si(setDoc(doc(alt, S + 'alt@biada.net'), lnk(FUT))));
 await t('però no dona accés fins a la data d\'inici', no(getDoc(doc(alt, GR))));
 await t('el professor pot canviar la data de fi', si(updateDoc(doc(prof, 'subs', CODE), { to: now + 48 * H, expiresAt: exp })));
+await t('i la nota per al substitut', si(updateDoc(doc(prof, 'subs', CODE), { note: 'Aneu pel Canvas' })));
+await t('però no una nota massa llarga', no(updateDoc(doc(prof, 'subs', CODE), { note: 'x'.repeat(3001) })));
+await t('el substitut no pot canviar la nota', no(updateDoc(doc(sub, 'subs', CODE), { note: 'x' })));
 await t('però no els grups', no(updateDoc(doc(prof, 'subs', CODE), { gids: ['g1', 'g2'] })));
 await raw(d => updateDoc(doc(d, 'subs', CODE), { to: now - 1 }));
 await t('un cop caducat, ja no veu les notes', no(getDoc(doc(sub, GR))));

@@ -18,6 +18,7 @@ service cloud.firestore {
     function subCode(code) { return get(/databases/$(database)/documents/subs/$(code)).data; }
     function subFor(gid, code) { return exists(/databases/$(database)/documents/subs/$(code)) && subCode(code).used == me()
       && gid in subCode(code).gids && subCode(code).uid == grp(gid).owner; }
+    function subNote() { return !('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 3000); }
     function subNow(c) { return request.time.toMillis() >= c.from && request.time.toMillis() < c.to; }
     function isSub(gid) { return signed() && exists(subDoc(gid)) && subFor(gid, get(subDoc(gid)).data.code) && subNow(subCode(get(subDoc(gid)).data.code)); }
     function isOwner(gid) { return resource.data.get('owner', null) == request.auth.uid; }
@@ -132,7 +133,7 @@ service cloud.firestore {
       allow get: if signed();
       allow list: if signed() && (resource.data.uid == request.auth.uid || resource.data.used == me());
       allow create: if canCreate() && code.matches('^[A-Z0-9]{12,20}$')
-        && request.resource.data.keys().hasOnly(['uid', 'by', 'byName', 'gids', 'from', 'to', 'at', 'used', 'usedName', 'usedAt', 'expiresAt'])
+        && request.resource.data.keys().hasOnly(['uid', 'by', 'byName', 'gids', 'from', 'to', 'at', 'used', 'usedName', 'usedAt', 'note', 'expiresAt']) && subNote()
         && request.resource.data.uid == request.auth.uid && request.resource.data.by == me() && request.resource.data.used == ''
         && request.resource.data.byName is string && request.resource.data.byName.size() <= 150
         && request.resource.data.gids is list && request.resource.data.gids.size() > 0 && request.resource.data.gids.size() <= 40
@@ -143,9 +144,9 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedName', 'usedAt'])
         && request.resource.data.used == me() && request.resource.data.usedAt is number
         && request.resource.data.usedName is string && request.resource.data.usedName.size() <= 150;
-      // Qui l'ha creat només en pot canviar la data de fi
+      // Qui l'ha creat només en pot canviar la data de fi i la nota per al substitut
       allow update: if signed() && resource.data.uid == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['to', 'expiresAt'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['to', 'note', 'expiresAt']) && subNote()
         && request.resource.data.to is number && request.resource.data.to > resource.data.from && request.resource.data.expiresAt is timestamp;
       allow delete: if signed() && (resource.data.uid == request.auth.uid || isAdmin());
     }
