@@ -104,25 +104,25 @@ No s'ha pogut capturar Quizlet (la web va bloquejar el navegador, error 403), i 
 6. **Cap web bona posa quatre caixes de xifres en fila**: les xifres van dins del text, en un cercle o al costat del que expliquen.
 
 ## Regles de disseny fixes
-*Es completaran quan s'esculli la maqueta. Mentrestant valen aquestes:*
-- **Tipografia:** una sola família sense serif per a tota la interfície (es tria amb la maqueta), servida des de la mateixa web (`fonts/`). Text de 16 px, mai menys de 13 px; títols de pàgina de 28-36 px.
+- **Tipografia:** una sola família sense serif per a tota la interfície (Geist), servida des de la mateixa web (`fonts/`). Text de 16 px, mai menys de 13 px; títols de pàgina de 28-36 px.
 - **Color:** fons blanc o paper; **un** color d'acció; colors d'estat fixos (verd = correcte, blau = enviat, groc = editant, vermell = a millorar, gris = sense començar).
 - **Espaiat:** escala de 4 px (4, 8, 12, 16, 24, 32, 48, 64).
 - **Radis:** botons i camps de 10-12 px o en píndola; targetes de 16-24 px.
 - **Botons:** plans, sense brillantor; el principal amb el color d'acció, els altres amb vora fina.
 - **Targetes:** vora finíssima (1 px, molt clara) i, com a molt, una ombra suau. Mai una franja de color a dalt o al costat.
 - **Icones:** de línia (SVG), mai emojis.
-- **Moviment:** només transicions curtes (150-250 ms) en passar per sobre i en obrir; res que es mogui sol.
+- **Moviment:** transicions curtes (150-250 ms) en passar per sobre; les finestres entren i surten amb la molla de la capa «Apple Design» (uns 400 ms). Res que es mogui sol.
+- **Efecte vidre:** sí, a menús i finestres flotants (fons translúcid i desenfocat). El text s'hi ha de llegir bé, i no es posa un vidre a sobre d'un altre.
 - **Mòbil:** tot ha de funcionar a 375 px, amb zones de toc de 44 px.
 
 ## Prohibicions (aspecte de disseny d'IA)
 - La lletra **Inter**.
 - **Degradats morats** o morat-blavós genèric.
-- **Botons brillants** (resplendor, neó, efecte vidre).
+- **Botons brillants** (resplendor, neó).
 - Títols **serif amb una paraula en cursiva**.
 - **Quatre targetes de xifres una al costat de l'altra.**
 - Targetes amb **franja de color** a dalt o al costat.
 - Graelles de 3 targetes idèntiques, icones dins de cercles de color, **emojis com a icones**, ombres difuses per tot arreu, i shadcn/ui amb l'aspecte per defecte.
 
-## Maqueta escollida
-*Pendent.*
+## Disseny escollit
+**Contrast** (aplicat el 16/12/2026): menú lateral fosc (#17181B), fons #F6F6F4, targetes blanques amb vora fina i taronja (#F5A00F) per al que està seleccionat. El bàner de l'equip conserva els colors de l'equip. A sobre hi va la capa **Apple Design**: resposta en prémer, molla a les finestres i menús translúcids.
