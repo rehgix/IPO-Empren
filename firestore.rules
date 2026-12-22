@@ -10,8 +10,16 @@ service cloud.firestore {
     function signed() { return request.auth != null && request.auth.token.email_verified == true && domainOk(); }
     function me() { return request.auth.token.email.lower(); }
     function grp(gid) { return get(/databases/$(database)/documents/groups/$(gid)).data; }
-    // L'administrador pot fer a qualsevol grup el mateix que els seus professors
-    function isProf(gid) { return signed() && (me() in grp(gid).profs || isAdmin()); }
+    // L'administrador i el substitut (mentre dura la substitució) poden fer al grup el mateix que els seus professors
+    function isProf(gid) { return signed() && (me() in grp(gid).profs || isAdmin() || isSub(gid)); }
+    // SUBSTITUTS: qui fa servir un codi té el document groups/{grup}/subst/{correu} amb el codi. Només val si el codi existeix, és seu,
+    // inclou aquest grup i el va crear el propietari del grup. Si el codi s'esborra o caduca, l'accés s'acaba a l'instant.
+    function subDoc(gid) { return /databases/$(database)/documents/groups/$(gid)/subst/$(me()); }
+    function subCode(code) { return get(/databases/$(database)/documents/subs/$(code)).data; }
+    function subFor(gid, code) { return exists(/databases/$(database)/documents/subs/$(code)) && subCode(code).used == me()
+      && gid in subCode(code).gids && subCode(code).uid == grp(gid).owner; }
+    function subNow(c) { return request.time.toMillis() >= c.from && request.time.toMillis() < c.to; }
+    function isSub(gid) { return signed() && exists(subDoc(gid)) && subFor(gid, get(subDoc(gid)).data.code) && subNow(subCode(get(subDoc(gid)).data.code)); }
     function isOwner(gid) { return resource.data.get('owner', null) == request.auth.uid; }
     function memberDoc(gid) { return /databases/$(database)/documents/groups/$(gid)/members/$(request.auth.uid); }
     function inTeam(gid, tid) { return signed() && exists(memberDoc(gid)) && get(memberDoc(gid)).data.team == tid; }
@@ -119,17 +127,50 @@ service cloud.firestore {
       allow delete: if isProf(gid);
     }
 
+    // CODIS DE SUBSTITUCIÓ: el document es diu com el codi (secret, 12 caràcters o més). Ningú no els pot llistar, tret de qui l'ha creat i qui el fa servir.
+    match /subs/{code} {
+      allow get: if signed();
+      allow list: if signed() && (resource.data.uid == request.auth.uid || resource.data.used == me());
+      allow create: if canCreate() && code.matches('^[A-Z0-9]{12,20}$')
+        && request.resource.data.keys().hasOnly(['uid', 'by', 'byName', 'gids', 'from', 'to', 'at', 'used', 'usedName', 'usedAt', 'expiresAt'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.by == me() && request.resource.data.used == ''
+        && request.resource.data.byName is string && request.resource.data.byName.size() <= 150
+        && request.resource.data.gids is list && request.resource.data.gids.size() > 0 && request.resource.data.gids.size() <= 40
+        && request.resource.data.from is number && request.resource.data.to is number && request.resource.data.from < request.resource.data.to
+        && request.resource.data.expiresAt is timestamp;
+      // Fer-lo servir: una sola persona, un sol cop i abans que caduqui
+      allow update: if signed() && resource.data.used == '' && resource.data.uid != request.auth.uid && request.time.toMillis() < resource.data.to
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used', 'usedName', 'usedAt'])
+        && request.resource.data.used == me() && request.resource.data.usedAt is number
+        && request.resource.data.usedName is string && request.resource.data.usedName.size() <= 150;
+      // Qui l'ha creat només en pot canviar la data de fi
+      allow update: if signed() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['to', 'expiresAt'])
+        && request.resource.data.to is number && request.resource.data.to > resource.data.from && request.resource.data.expiresAt is timestamp;
+      allow delete: if signed() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
     match /groups/{gid} {
       // Llegir el grup: els seus professors, els seus alumnes, qui té una invitació o qualsevol mentre l'entrada lliure és oberta
       allow get: if signed() && (me() in resource.data.profs || isAdmin() || exists(memberDoc(gid))
-        || resource.data.get('join', true) != false || exists(/databases/$(database)/documents/groups/$(gid)/invites/$(me())));
+        || isSub(gid) || resource.data.get('join', true) != false || exists(/databases/$(database)/documents/groups/$(gid)/invites/$(me())));
       allow list: if signed() && (me() in resource.data.profs || isAdmin());
       allow create: if canCreate() && request.resource.data.owner == request.auth.uid && me() in request.resource.data.profs;
       // Només qui ha creat el grup pot canviar la llista de professors; el creador no es pot canviar
-      allow update: if isProf(gid) && (me() in request.resource.data.profs || isAdmin())
+      allow update: if isProf(gid) && (me() in request.resource.data.profs || isAdmin() || isSub(gid))
         && request.resource.data.get('owner', null) == resource.data.get('owner', null)
         && (isOwner(gid) || isAdmin() || (request.resource.data.profs.hasAll(resource.data.profs) && resource.data.profs.hasAll(request.resource.data.profs)));
       allow delete: if isProf(gid) && (isOwner(gid) || isAdmin());
+
+      // SUBSTITUT del grup: el crea ell mateix en fer servir el codi. Un alumne del grup no ho pot fer mai
+      match /subst/{email} {
+        allow get: if signed() && (me() == email || isProf(gid));
+        allow list: if isProf(gid);
+        allow create, update: if signed() && me() == email && !exists(memberDoc(gid))
+          && request.resource.data.keys().hasOnly(['code', 'at', 'expiresAt'])
+          && request.resource.data.code is string && request.resource.data.code.matches('^[A-Z0-9]{12,20}$') && subFor(gid, request.resource.data.code);
+        allow delete: if isProf(gid) || (signed() && me() == email);
+      }
 
       match /members/{uid} {
         allow get: if (signed() && request.auth.uid == uid) || isProf(gid);

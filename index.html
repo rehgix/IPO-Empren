@@ -1966,6 +1966,11 @@ body.has-rail .ttabs *,.side .rbrand{color:#D9DAE0}
 body{margin:0!important}
 .side *,.side,body.has-rail .ttabs :is(div,nav,header,footer,hr,a){border-color:#2E3036!important}
 :is(.rview,#tbRole .rseg,.side .role .rseg) button[aria-pressed="true"] *{color:#17181B!important}
+/* Substituts */
+.subuse{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.subuse input{flex:1 1 200px;min-width:0;max-width:320px}#sbIn{letter-spacing:.06em;text-transform:uppercase}#sbIn::placeholder{letter-spacing:.06em}
+.subdates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:460px;margin:8px 0}.subdates input{width:100%;min-width:0}:is(.subdates,.subrow) input[type=date]{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:16px var(--font);color:var(--ink);box-sizing:border-box}.pfield .lb{font-weight:600}
+.sublist{display:grid;gap:12px}.subrow{background:var(--soft);border-radius:16px;padding:16px}.subrow p{margin:6px 0 0}.subrow .row{margin-top:12px}.subtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.subtop code{font-size:18px;font-weight:650;letter-spacing:.05em}
+.gmw[hidden]{display:none}
 /* ========== Apple Design (desembre 2026): resposta immediata, moviment físic, materials i tipografia per mida. Va al final perquè mani ========== */
 :root{--spring:cubic-bezier(.32,.72,0,1);--press:cubic-bezier(.2,.8,.2,1)}
 /* 1 · Resposta: el botó reacciona en prémer (no en deixar anar), sense retard de toc */
@@ -2531,7 +2536,7 @@ const NAVIC = { activitats: '<path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l
   informe: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/>', guia: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
   rubriques: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>', config: '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
   grups: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>', // caseta: torna a la pàgina principal nou: '<path d="M12 5v14M5 12h14"/>',
-  copies: '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/><path d="M12 16v-5M9.5 13.5L12 11l2.5 2.5"/>', admin: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>' };
+  substituts: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 11-4.7"/><path d="M15 17h6.5M19 14.5l2.5 2.5-2.5 2.5"/>', copies: '<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/><path d="M12 16v-5M9.5 13.5L12 11l2.5 2.5"/>', admin: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>' };
 const nic = k => NAVIC[k] ? `<span class="nic">${ico(NAVIC[k])}</span>` : '';
 const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const head = (label, big, actions = '') => `<div class="head"><div><div class="label">${label}</div><div class="big">${big}</div></div>${actions ? `<div class="actions">${actions}</div>` : ''}</div>`;
@@ -2582,7 +2587,7 @@ $('#topHead').addEventListener('click', e => {
   const b = e.target.closest('[data-ptab]'); if (!b) return; const k = b.dataset.ptab;
   if (!G || !GID && CLOUD) { // tauler
     if (k === 'nou') { homeNew = true; if (location.hash && location.hash !== '#') location.hash = ''; else homeView(); return; }
-    const want = { grups: '', admin: '#admin', config: '#config', copies: '#copies' }[k];
+    const want = { grups: '', admin: '#admin', config: '#config', copies: '#copies', substituts: '#substituts' }[k];
     if ((location.hash || '') === want || (want === '' && location.hash === '#')) route(); else location.hash = want; return; }
   if (role !== 'prof') { role = 'prof'; save(); } go(k); });
 $('#tbBrand').onclick = e => { e.preventDefault(); goHome(); };
@@ -2783,10 +2788,10 @@ function topGroup() {
 function topHome(cur) {
   const h = HOME || {}, prof = h.ok || h.groups;
   document.body.classList.add('noside', 'has-top', 'has-rail'); $('#topHead').hidden = false; $('#tbRole').hidden = true; $('#tbGrp').innerHTML = $('#tbSub').innerHTML = '';
-  $('#tbTabs').innerHTML = railHead('General') + [tabBtn('grups', 'Els meus grups', cur === 'grups', 0, 'Grups'), isAdmin() ? tabBtn('admin', 'Panell d\'administrador', cur === 'admin', h.nReq, 'Admin') : '', prof ? tabBtn('copies', 'Còpies de seguretat', cur === 'copies', 0, 'Còpies') : '', tabBtn('config', 'Configuració', cur === 'config', 0, 'Configuració')].join('');
+  $('#tbTabs').innerHTML = railHead('General') + [tabBtn('grups', 'Els meus grups', cur === 'grups', 0, 'Grups'), isAdmin() ? tabBtn('admin', 'Panell d\'administrador', cur === 'admin', h.nReq, 'Admin') : '', prof ? tabBtn('substituts', 'Substituts', cur === 'substituts', 0, 'Substituts') + tabBtn('copies', 'Còpies de seguretat', cur === 'copies', 0, 'Còpies') : '', tabBtn('config', 'Configuració', cur === 'config', 0, 'Configuració')].join('');
 }
 // Franja de dalt de les pàgines del professor: nom del grup i tipus d'empresa
-const admBar = () => ME && ME.adm ? `<div class="admbar">🛡️ <b>Mode administrador</b>: estàs dins del grup de ${esc((GROUP && (GROUP.profs || [])[0]) || 'un altre docent')} com si en fossis docent. Els canvis es desen al seu grup. <a href="#admin">Tornar al panell</a></div>` : '';
+const admBar = () => ME && ME.adm ? `<div class="admbar">🛡️ <b>Mode administrador</b>: estàs dins del grup de ${esc((GROUP && (GROUP.profs || [])[0]) || 'un altre docent')} com si en fossis docent. Els canvis es desen al seu grup. <a href="#admin">Tornar al panell</a></div>` : ME && ME.sub ? `<div class="admbar">🔄 <b>Substitució</b>: fas de docent al grup de ${esc(ME.sub.byName || ME.sub.by || 'un altre docent')}. Hi tens accés fins al ${fmtDay(ME.sub.to - 1)}.</div>` : '';
 function grpBar() {
   const S = PE.SECTORS[G.sector], alt = G.teams.filter(t => t.data.idea.sector && t.data.idea.sector !== G.sector).length;
   return `<div class="grpbar"><span class="gb-n">${ico(GICONS.prof)}<b>${esc(G.name)}</b></span><button type="button" class="gb-t" data-gbt aria-expanded="false" aria-label="Mostrar el cicle i el sector">${ico('<path d="m6 9 6 6 6-6"/>')}</button><span class="gb-s"><span class="gb-i"><span class="muted">${S && S.group === 'cicle' ? 'Cicle' : 'Sector'}:</span> <b>${esc(S ? S.label : 'Sense triar')}</b></span>${S && S.family ? `<span class="gb-i"><span class="muted">Sector professional:</span> <b>${esc(S.family)}</b></span>` : ''}${alt ? ` <span class="muted">· ${alt === 1 ? '1 equip' : alt + ' equips'} amb un altre cicle o sector</span>` : ''}</span>${tab !== 'config' ? '<button type="button" class="linkbtn small" data-go="config">Canviar</button>' : ''}</div>`;
@@ -5652,7 +5657,7 @@ function teamFromDoc(d) {
 const groupFields = () => {
   const cfg = {}; ['sector', 'color', 'emoji', 'acts', 'rubs', 'evalV', 'accV', 'aiCfg', 'access', 'allowPaste', 'rubHide', 'profName', 'profFem'].forEach(k => { if (G[k] !== undefined) cfg[k] = G[k]; });
   if ((G.trash || []).length) cfg.trash = G.trash.map(x => ({ id: x.id, name: x.name, at: x.at }));
-  const profs = Array.from(new Set([ME.adm ? '' : ME.email].concat((G.profs || []).map(x => String(x).toLowerCase())))).filter(Boolean);
+  const profs = Array.from(new Set([ME.adm || ME.sub ? '' : ME.email].concat((G.profs || []).map(x => String(x).toLowerCase())))).filter(Boolean);
   return { name: G.name || 'Grup', profs, showGrades: !!G.showGrades, cfg: J(cfg), teamList: G.teams.map(t => ({ id: t.id, name: t.name })), teamIds: G.teams.map(t => t.id), w: writeWindows(), join: G.join !== false };
 };
 /* ---------- Quan pot escriure l'alumnat cada dada (ho comproven també les regles de seguretat) ---------- */
@@ -6016,6 +6021,7 @@ async function route(retry = 0) {
   if (location.hash === '#admin') return isAdmin() ? adminView() : homeView();
   if (location.hash === '#config') return homeConfig();
   if (location.hash === '#copies') return bkView();
+  if (/^#(substituts|codi=)/.test(location.hash)) return subView();
   const gid = hashGid();
   if (!gid) return homeView();
   $('#view').innerHTML = '<div class="cloud-load"><span class="spin"></span> Obrint el grup...</div>';
@@ -6031,11 +6037,15 @@ async function route(retry = 0) {
     }
   }
   if (seq !== ROUTE_SEQ) return;
+  // Substitut: té un codi d'aquest grup (groups/{grup}/subst/{correu}). Les dates les comproven també les regles
+  let sub = null;
+  if (!m0 && !isAdmin() && !(g && (g.profs || []).includes(USER.email))) { sub = await subOf(gid); if (seq !== ROUTE_SEQ) return;
+    if (sub && !subLive(sub)) return cloudMsg(sub.gone ? 'La substitució s\'ha anul·lat' : sub.from > Date.now() ? 'La substitució encara no ha començat' : 'La substitució ha acabat', sub.gone ? 'El docent del grup ha anul·lat el codi. Si encara fas la substitució, demana-li un codi nou.' : sub.from > Date.now() ? `Podràs entrar al grup a partir del ${fmtDay(sub.from)}.` : `Tenies accés al grup fins al ${fmtDay(sub.to - 1)}. La feina que hi vas fer continua desada.`, '<div class="row" style="margin-top:14px"><a class="btn ghost" href="#">Anar a l\'inici</a></div>'); }
   if (!g) return cloudMsg('No s\'ha trobat el grup', 'Comprova l\'enllaç que t\'ha donat el professor. Si l\'entrada al grup està tancada, demana-li que l\'obri o que et convidi. També pot ser que el grup s\'hagi esborrat en acabar el curs.', '<div class="row" style="margin-top:14px"><a class="btn ghost" href="#">Anar a l\'inici</a></div>');
   GID = gid; GROUP = Object.assign({ id: gid }, g);
   const own = (g.profs || []).includes(USER.email), adm = !own && isAdmin(); // l'administrador entra a qualsevol grup com si en fos docent
-  const isProf = own || adm;
-  ME = { email: USER.email, uid: USER.uid, isProf, adm };
+  const isProf = own || adm || !!sub;
+  ME = { email: USER.email, uid: USER.uid, isProf, adm, sub };
   SNAP = { group: '', teams: {} }; FILES = {}; PREV = {};
   G = groupToG(g);
   if (isProf) return guarded(openProf, seq, retry);
@@ -6181,6 +6191,100 @@ async function homeConfig() {
       <p class="small">Per tenir una còpia de seguretat dels teus grups al Google Drive, ves a <a href="#copies">Còpies de seguretat</a>.</p>
       <p class="small muted">La configuració de cada grup (equips, activitats, rúbriques, IA i alumnat) és dins del grup, a «Configuració».</p>`))}`;
   $('#cfgOut').onclick = e => signOutNow(e.currentTarget);
+}
+/* ---------- Substituts: codis perquè un altre docent pugui portar els grups uns dies ---------- */
+// subs/{codi}: { uid, by, byName, gids, from, to, used, usedName, usedAt }. Un codi serveix per a una sola persona i entre dues dates.
+// En fer-lo servir, el substitut deixa groups/{grup}/subst/{correu} amb el codi: les regles ho miren per donar-li accés (isSub).
+const SUBABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // sense lletres i números que es confonen (0-O, 1-I-L)
+const subNew = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => SUBABC[b % SUBABC.length]).join('');
+const subFmt = c => String(c || '').replace(/(.{4})(?=.)/g, '$1-');
+const subClean = x => String(x || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 20);
+const subLive = (s, now = Date.now()) => !!s && !s.gone && now >= s.from && now < s.to;
+const isoDay = ms => { const d = new Date(ms); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dayIni = iso => { const [y, m, d] = String(iso).split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+// El codi amb què aquest compte fa de substitut en un grup (null si no n'és)
+async function subOf(gid) {
+  const l = await FB.get('groups/' + gid + '/subst/' + USER.email).catch(() => null); if (!l || !l.code) return null;
+  let c; try { c = await FB.get('subs/' + l.code); } catch (e) { return null; }
+  return c && c.used === USER.email && (c.gids || []).includes(gid) ? c : { gone: true };
+}
+// Apunta el substitut als grups del codi. Es repassa cada cop que entra: si es va tallar la connexió, s'acaba sol
+async function subLink(id, c) {
+  await Promise.all((c.gids || []).map(async g => { const p = 'groups/' + g + '/subst/' + USER.email;
+    try { const l = await FB.get(p).catch(() => null); if (!l || l.code !== id) await FB.set(p, { code: id, at: Date.now(), expiresAt: { __ts: nextExpiry() } }); } catch (e) { console.warn(e); } }));
+}
+async function subGroups() {
+  const cs = (await FB.list('subs', ['used', '==', USER.email])).filter(c => subLive(c)), out = [];
+  for (const c of cs) { await subLink(c.id, c);
+    (await Promise.all(c.gids.map(g => FB.get('groups/' + g).then(x => x && Object.assign({}, x, { id: g, sub: { by: c.by, byName: c.byName, from: c.from, to: c.to } })).catch(() => null)))).forEach(x => { if (x && !out.some(y => y.id === x.id)) out.push(x); }); }
+  return out;
+}
+// Fer servir un codi. Torna { ok } o { err }
+async function subUse(raw) {
+  const id = subClean(raw); if (id.length < 12) return { err: 'El codi té 12 lletres i números. Comprova que l\'hagis copiat sencer.' };
+  const c = await FB.get('subs/' + id);
+  if (!c) return { err: 'Aquest codi no existeix o l\'han anul·lat. Comprova que l\'hagis escrit bé.' };
+  if (c.uid === USER.uid) return { err: 'Aquest codi l\'has creat tu: ja tens accés als teus grups. L\'ha de fer servir el substitut amb el seu compte.' };
+  if (Date.now() >= c.to) return { err: `Aquest codi va caducar el ${fmtDay(c.to - 1)}.` };
+  if (c.used && c.used !== USER.email) return { err: 'Aquest codi ja l\'ha fet servir una altra persona. Cada codi serveix per a una sola persona: demana\'n un de nou.' };
+  if ((await Promise.all(c.gids.map(g => FB.get('groups/' + g + '/members/' + USER.uid).catch(() => null)))).some(Boolean)) return { err: 'Aquest compte és d\'un alumne d\'aquests grups i no pot fer una substitució.' };
+  if (!c.used) await FB.update('subs/' + id, { used: USER.email, usedName: String(USER.name || '').slice(0, 150), usedAt: Date.now() });
+  await subLink(id, c); return { ok: c };
+}
+const subUseCard = (code = '') => card('Tens un codi de substitució?', pad(`<p class="small muted" style="margin-top:0">Si substitueixes un docent, escriu aquí el codi que t'han donat i podràs portar els seus grups.</p>
+  <div class="subuse"><input type="text" id="sbIn" aria-label="Codi de substitució" placeholder="XXXX-XXXX-XXXX" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(subFmt(subClean(code)))}"><button type="button" class="btn" id="sbGo">Fer servir el codi</button></div><div id="sbMsg"></div>`));
+function bindSubUse(v) {
+  const b = v.querySelector('#sbGo'), i = v.querySelector('#sbIn'), m = v.querySelector('#sbMsg'); if (!b) return;
+  const err = t => { m.innerHTML = `<div class="notice" style="margin-top:12px">${esc(t)}</div>`; b.disabled = false; };
+  b.onclick = async () => { b.disabled = true; m.innerHTML = '';
+    try { const r = await subUse(i.value); if (r.err) return err(r.err);
+      HOMEC = null; const c = r.ok, t = subLive(c) ? `Ja pots portar els grups de <b>${esc(c.byName || c.by)}</b> fins al ${fmtDay(c.to - 1)}.` : `Codi acceptat. Podràs entrar als grups de <b>${esc(c.byName || c.by)}</b> a partir del ${fmtDay(c.from)}, amb aquest mateix compte.`;
+      history.replaceState(null, '', location.pathname + location.search); homeView(t); }
+    catch (e) { console.warn(e); err('No s\'ha pogut fer servir el codi. Comprova la connexió i torna-ho a provar.'); } };
+  i.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); b.click(); } };
+}
+const subMsg = c => `Codi de substitució de l'IPO Emprèn: ${subFmt(c.id)}\n\n1. Entra amb el teu compte de l'institut a: ${location.origin + location.pathname}#codi=${c.id}\n2. Prem «Fer servir el codi».\n\nTindràs accés als meus grups del ${fmtDay(c.from)} al ${fmtDay(c.to - 1)}. El codi només serveix per a una persona: no el comparteixis amb l'alumnat.`;
+async function subView(msg) {
+  bareView(); const v = $('#view'), seq = ROUTE_SEQ, pre = (location.hash.match(/^#codi=([\w-]+)/) || [])[1] || '';
+  v.innerHTML = '<div class="cloud-load"><span class="spin"></span> Carregant...</div>';
+  const h = await homeRole(); if (seq !== ROUTE_SEQ) return; homeNav('substituts');
+  if (pre) { v.innerHTML = head('IPO Emprèn', 'Substitució') + subUseCard(pre); bindSubUse(v); return; }
+  let gs = [], cs = [], bad = false;
+  try { [gs, cs] = await Promise.all([FB.list('groups', ['profs', 'array-contains', USER.email]), FB.list('subs', ['uid', '==', USER.uid])]); } catch (e) { console.warn(e); bad = true; }
+  if (seq !== ROUTE_SEQ) return;
+  gs = gs.filter(g => g.owner === USER.uid).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); cs.sort((a, b) => b.at - a.at);
+  const now = Date.now(), today = isoDay(now), max = isoDay(nextExpiry()), nm = id => { const g = gs.find(x => x.id === id); return g ? g.name : 'Grup esborrat'; };
+  const st = c => now >= c.to ? ['', 'Caducat'] : !c.used ? ['sent', 'Sense fer servir'] : now < c.from ? ['sent', 'Assignat'] : ['correcte', 'En ús'];
+  const row = c => { const [k, l] = st(c), end = now >= c.to; return `<div class="subrow" data-sid="${esc(c.id)}"><div class="subtop"><code>${esc(subFmt(c.id))}</code><span class="wsbadge ${k}">${l}</span></div>
+      <p class="small">Del <b>${fmtDay(c.from)}</b> al <b>${fmtDay(c.to - 1)}</b> · ${c.gids.map(g => esc(nm(g))).join(', ')}</p>
+      <p class="small muted">${c.used ? `El fa servir <b>${esc(c.usedName || c.used)}</b> (${esc(c.used)}) des del ${fmtDay(c.usedAt)}.` : end ? 'No l\'ha fet servir ningú.' : 'Encara no l\'ha fet servir ningú.'}</p>
+      <div class="row">${!c.used && !end ? '<button type="button" class="btn small" data-scopy>Copiar el missatge</button>' : ''}<button type="button" class="btn ghost small" data-sdate>Canviar la data de fi</button><button type="button" class="btn ghost small" data-sdel>${end ? 'Esborrar' : 'Anul·lar el codi'}</button></div><div data-sbox></div></div>`; };
+  v.innerHTML = `${msg ? `<div class="notice info">${msg}</div>` : ''}${head('IPO Emprèn', 'Substituts')}
+    <p class="intro muted">Si has de faltar uns dies, crea un codi i dona'l a qui coordini la substitució. El substitut l'escriu amb el seu compte de l'institut i pot portar els teus grups: corregir, posar notes i obrir apartats. No pot esborrar els grups, i l'accés s'acaba sol el dia que triïs.</p>
+    ${bad ? '<div class="notice">No s\'han pogut carregar els codis. Comprova la connexió i torna a carregar la pàgina.</div>' : ''}
+    ${gs.length ? card('Crear un codi', pad(`<div class="pfield"><span class="lb">Grups que portarà el substitut</span>${gs.map(g => `<label class="ckrow"><input type="checkbox" data-sg="${esc(g.id)}" checked> ${esc(g.name)}</label>`).join('')}</div>
+      <div class="subdates"><div class="pfield"><label for="sbF">Primer dia</label><input type="date" id="sbF" min="${today}" max="${max}" value="${today}"></div><div class="pfield"><label for="sbT">Últim dia</label><input type="date" id="sbT" min="${today}" max="${max}"></div></div>
+      <p class="small muted">Cada codi serveix per a una sola persona. Si pot ser que canviï el substitut, crea'n un altre de recanvi.</p><div id="scMsg"></div><div class="row"><button type="button" class="btn" id="scGo">Crear el codi</button></div>`)) : bad ? '' : '<p class="muted">Encara no has creat cap grup, i només qui ha creat un grup en pot donar un codi.</p>'}
+    ${cs.length ? card('Els teus codis', pad(`<div class="sublist">${cs.map(row).join('')}</div>`)) : ''}
+    ${subUseCard()}`;
+  bindSubUse(v);
+  const go = v.querySelector('#scGo'); if (go) go.onclick = async () => {
+    const gids = [...v.querySelectorAll('[data-sg]:checked')].map(x => x.dataset.sg), f = $('#sbF').value, t = $('#sbT').value, bad = x => { $('#scMsg').innerHTML = `<div class="notice">${x}</div>`; go.disabled = false; };
+    if (!gids.length) return bad('Marca almenys un grup.'); if (!f || !t) return bad('Tria el primer i l\'últim dia de la substitució.');
+    if (t < f) return bad('L\'últim dia no pot ser abans del primer.'); if (t < today) return bad('L\'últim dia ja ha passat.'); if (t > max) return bad(`Les dades dels grups s'esborren el ${fmtDay(nextExpiry())}: tria un dia anterior.`);
+    go.disabled = true; const id = subNew();
+    try { await FB.set('subs/' + id, { uid: USER.uid, by: USER.email, byName: String(USER.name || '').slice(0, 150), gids, from: dayIni(f), to: dayEnd(t), at: Date.now(), used: '', usedName: '', usedAt: 0, expiresAt: { __ts: nextExpiry() } });
+      subView(`<b>Codi creat: ${subFmt(id)}</b>. Prem «Copiar el missatge» i envia'l a qui coordini la substitució.`); }
+    catch (e) { console.warn(e); bad(/permission/i.test(String(e && (e.code || e.message))) ? 'Només el professorat autoritzat pot crear codis.' : 'No s\'ha pogut crear el codi. Torna-ho a provar.'); } };
+  v.querySelectorAll('.subrow').forEach(r => { const c = cs.find(x => x.id === r.dataset.sid), box = r.querySelector('[data-sbox]'), q = x => r.querySelector(x);
+    if (q('[data-scopy]')) q('[data-scopy]').onclick = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(subMsg(c)); b.textContent = '✓ Missatge copiat'; } catch (x) { box.innerHTML = `<textarea rows="8" readonly style="margin-top:10px">${esc(subMsg(c))}</textarea>`; box.firstChild.select(); } };
+    q('[data-sdate]').onclick = () => { box.innerHTML = `<div class="subuse" style="margin-top:12px"><input type="date" aria-label="Últim dia" min="${isoDay(Math.max(c.from, now))}" max="${max}" value="${isoDay(c.to - 1)}"><button type="button" class="btn small" data-ok>Desar</button><button type="button" class="btn ghost small" data-no>Cancel·lar</button></div>`;
+      box.querySelector('[data-no]').onclick = () => { box.innerHTML = ''; };
+      box.querySelector('[data-ok]').onclick = async e => { const d = box.querySelector('input').value; if (!d || d < isoDay(Math.max(c.from, now)) || d > max) return toast('Tria un dia vàlid.'); e.target.disabled = true;
+        try { await FB.update('subs/' + c.id, { to: dayEnd(d), expiresAt: { __ts: nextExpiry() } }); subView('Data de fi actualitzada.'); } catch (x) { console.warn(x); e.target.disabled = false; toast('No s\'ha pogut desar.'); } }; };
+    q('[data-sdel]').onclick = () => { box.innerHTML = `<div class="notice" style="margin-top:12px">${now >= c.to ? 'Vols esborrar aquest codi de la llista?' : c.used ? `<b>${esc(c.usedName || c.used)}</b> perdrà l'accés als teus grups ara mateix. La feina que hi hagi fet es conserva.` : 'Aquest codi deixarà de funcionar.'} <button type="button" class="btn small" data-ok>${now >= c.to ? 'Sí, esborrar' : 'Sí, anul·lar'}</button> <button type="button" class="btn ghost small" data-no>Cancel·lar</button></div>`;
+      box.querySelector('[data-no]').onclick = () => { box.innerHTML = ''; };
+      box.querySelector('[data-ok]').onclick = async e => { e.target.disabled = true; try { await FB.del('subs/' + c.id); subView(now >= c.to ? 'Codi esborrat.' : 'Codi anul·lat.'); } catch (x) { console.warn(x); e.target.disabled = false; toast('No s\'ha pogut anul·lar.'); } }; }; });
 }
 /* ---------- Còpies de seguretat a Google Drive ---------- */
 // Cada professor desa una còpia de tots els seus grups al seu propi Google Drive, en una carpeta de l'eina.
@@ -6593,9 +6697,11 @@ async function homeFetch() {
   const pG = FB.list('groups', ['profs', 'array-contains', USER.email]).then(l => { gs = l; }).catch(e => { listErr = (e && (e.code || e.message)) || 'error'; console.warn(e); });
   const pP = ok ? FB.list('profreq', ['status', '==', 'pending']).then(l => { nReq = l.length; }).catch(() => {})
     : FB.get('profs/' + USER.email).then(x => { ok = !!x; }).catch(() => {}).then(() => ok ? null : FB.get('profreq/' + USER.email).then(x => { req = x; }).catch(() => {}));
-  await Promise.all([pG, pP]);
+  const pS = subGroups().catch(e => { console.warn(e); return []; });
+  await Promise.all([pG, pP, pS]);
   const now = Date.now(), dead = gs.filter(g => g.expiresAt && g.expiresAt < now);
   if (dead.length) { await Promise.all(dead.map(g => deleteGroupDeep(g.id).catch(() => {}))); gs = gs.filter(g => !dead.includes(g)); }
+  (await pS).forEach(g => { if (!gs.some(x => x.id === g.id)) gs.push(g); }); // grups on fa una substitució
   return { email: USER.email, gs, listErr, ok, req, nReq };
 }
 // Colors que es poden donar a cada grup (a la targeta del tauler). «' '» = sense color
@@ -6676,7 +6782,7 @@ async function homeView(msg, d) {
       const busy = ($('#ngName') && $('#ngName').value) || v.querySelector('[data-gdelbox] .notice') || document.querySelector('.bkdlg') || ($('#hqPick') && !$('#hqPick').hidden); // no es redibuixa si estàs fent alguna cosa
       if (!same && hseq === HOME_SEQ && rseq === ROUTE_SEQ && !busy) homeView(msg, n); }).catch(() => {}); }
   if (!d) { v.innerHTML = '<div class="cloud-load"><span class="spin"></span> Carregant els teus grups...</div>'; d = await homeFetch(); if (hseq !== HOME_SEQ || rseq !== ROUTE_SEQ) return; if (!d.listErr) { HOMEC = d; homeSave(); } }
-  let gs = d.gs.slice(); const { listErr, ok, req, nReq } = d, ST = d.st = d.st || {};
+  let gs = d.gs.filter(g => !g.sub || subLive(g.sub)); const { listErr, ok, req, nReq } = d, ST = d.st = d.st || {};
   HOME = { email: USER.email, ok, nReq, groups: gs.length > 0 }; homeNav('grups'); bellUpdate();
   // Grups creats abans que hi hagués emojis: s'hi desa el del seu cicle (una sola vegada; es torna a llegir el grup abans de desar)
   gs.forEach(g => { const c = P(g.cfg); if (!c || c.emoji != null || EMO_MIG.has(g.id) || !gemoFor(c.sector)) return; EMO_MIG.add(g.id);
@@ -6685,8 +6791,8 @@ async function homeView(msg, d) {
   const sectors = Object.entries(PE.SECTORS);
   if (!ok && !gs.length) { // Alumne o professor encara sense permís
     v.innerHTML = `${msg ? `<div class="notice info">${msg}</div>` : ''}${head('IPO Emprèn · Projecte emprenedor', 'Encara no tens cap grup')}
-      <p class="intro muted"><b>Si ets alumne</b>, obre l'enllaç del grup que t'ha donat el professor. No cal que demanis res.</p>${reqCard(req)}`;
-    bindReq(); return;
+      <p class="intro muted"><b>Si ets alumne</b>, obre l'enllaç del grup que t'ha donat el professor. No cal que demanis res.</p>${subUseCard()}${reqCard(req)}`;
+    bindReq(); bindSubUse(v); return;
   }
   // Benvinguda, resum, accessos ràpids i guia de primers passos
   const first = String(USER.name || '').trim().split(/\s+/)[0], nTeams = gs.reduce((a, g) => a + (g.teamList || []).length, 0);
@@ -6739,8 +6845,8 @@ async function homeView(msg, d) {
     ${listErr ? `<div class="notice">No s'han pogut carregar els grups. <span class="small muted">Codi: ${esc(listErr)}</span></div>` : ''}
     ${gs.length || ok ? `<div class="hsecrow"><h3 class="hsec">Els teus grups</h3>${ok ? `<button type="button" class="btn small" id="ngOpen">${ico('<path d="M12 5v14M5 12h14"/>')}<span>Afegir un grup nou</span></button>` : ''}</div>` : ''}
     ${gs.length ? `<div class="glist">${gs.map(g => { const gc = gcolHex((P(g.cfg) || {}).color); return `<div class="gcard${gc ? ' has-col' : ''}" data-gid="${esc(g.id)}"${gc ? ` style="--gcol:${gc}"` : ''}>
-        <div class="ghd"><span class="gemoji" aria-hidden="true">${esc(gemoOf(P(g.cfg) || {}) || (g.name || '?').trim().charAt(0).toUpperCase())}</span><div class="gnm"><a class="gtitle" href="#g=${esc(g.id)}"><b>${esc(g.name)}</b></a><span class="small muted">Curs ${esc(g.course || '')}</span></div>
-          <div class="gmw"><button type="button" class="gmore" data-gmenu aria-haspopup="true" aria-expanded="false" aria-label="Més opcions del grup ${esc(g.name)}" title="Més opcions">${ico('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>')}</button>
+        <div class="ghd"><span class="gemoji" aria-hidden="true">${esc(gemoOf(P(g.cfg) || {}) || (g.name || '?').trim().charAt(0).toUpperCase())}</span><div class="gnm"><a class="gtitle" href="#g=${esc(g.id)}"><b>${esc(g.name)}</b></a><span class="small muted">${g.sub ? `Substitució de ${esc(g.sub.byName || g.sub.by || '')} · fins al ${fmtDay(g.sub.to - 1)}` : 'Curs ' + esc(g.course || '')}</span></div>
+          <div class="gmw"${g.sub ? ' hidden' : ''}><button type="button" class="gmore" data-gmenu aria-haspopup="true" aria-expanded="false" aria-label="Més opcions del grup ${esc(g.name)}" title="Més opcions">${ico('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>')}</button>
           <div class="gmenu" role="menu" hidden><button type="button" role="menuitem" data-gedit="${esc(g.id)}">${ico('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}Editar</button><button type="button" role="menuitem" class="danger" data-gdel="${esc(g.id)}">${ico('<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>')}Esborrar</button></div></div></div>
         <div class="gstats"><span><b>${(g.teamList || []).length}</b> equips</span><span><b data-st="alum">${ST[g.id] ? ST[g.id].alum : '…'}</b> alumnes</span><span><b data-st="prog">${ST[g.id] ? ST[g.id].p + ' %' : '…'}</b> completat</span></div>
         <div class="gbar"><span data-st="bar" style="width:${ST[g.id] ? ST[g.id].p : 0}%"></span></div>
@@ -6773,7 +6879,7 @@ async function homeView(msg, d) {
   };
   let ngClose = null; const openNew = () => { if (!ok || $('#ngName')) return; ngClose = bkDialog(ngForm, o => { o.classList.add('ngdlg'); bindGcols(o); bindGemo(o); gemoAuto(o, '#ngSector'); $('#ngGo').onclick = () => mk(false); $('#ngEx').onclick = () => mk(true); $('#ngName').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); mk(false); } }; setTimeout(() => $('#ngName').focus(), 50); }); };
   if (ok) $('#ngOpen').onclick = openNew; else bindReq();
-  bkHome(v, ok || gs.length > 0);
+  bkHome(v, ok || gs.some(g => !g.sub));
   if (homeNew) { homeNew = false; openNew(); }
   v.querySelectorAll('[data-gcopy]').forEach(b => b.onclick = async () => { const link = location.origin + location.pathname + '#g=' + b.dataset.gcopy; try { await navigator.clipboard.writeText(link); (b.querySelector('span') || b).textContent = '✓ Enllaç copiat'; } catch (e) { prompt('Copia aquest enllaç:', link); } });
   const nb = v.querySelector('[data-hq="nou"]'); if (nb) nb.onclick = openNew;
@@ -6886,6 +6992,7 @@ async function deleteGroupDeep(gid) {
   inv.forEach(m => ops.push({ op: 'del', path: base + '/invites/' + m.id }));
   const ivr = await FB.list(base + '/inver').catch(() => []);
   ivr.forEach(m => ops.push({ op: 'del', path: base + '/inver/' + m.id }));
+  (await FB.list(base + '/subst').catch(() => [])).forEach(m => ops.push({ op: 'del', path: base + '/subst/' + m.id }));
   ops.push({ op: 'del', path: base + '/pub/rank' });
   ops.push({ op: 'del', path: base });
   await FB.batch(ops);
@@ -6903,7 +7010,7 @@ function cloudAfterRender(v) {
 function cloudConfigHtml() {
   if (!CLOUD || !ME || !ME.isProf) return '';
   return card('Alumnat del grup', pad(`<p class="small muted">L'enllaç per al Classroom i la llista d'alumnes són a «Gestiona l'alumnat», el botó de dalt.</p><div class="row"><button type="button" class="btn ghost small" data-go="alumnes">Anar a «Alumnat»</button></div>`))
-    + card('Altres professors del grup', pad(`<div class="pfield"><label for="profsTa">Correus dels professors que també poden gestionar aquest grup</label><div class="help">${groupOwner() ? 'Un correu per línia. Podran gestionar el grup com tu, però només tu pots canviar aquesta llista i esborrar el grup.' : 'Només el professor que ha creat el grup pot canviar aquesta llista.'}</div><textarea id="profsTa" rows="3" placeholder="nom.cognom@institut.cat" ${groupOwner() ? '' : 'disabled'}>${esc((G.profs || []).join('\n'))}</textarea></div>`))
+    + card('Altres professors del grup', pad(`<div class="pfield"><label for="profsTa">Correus dels professors que també poden gestionar aquest grup</label><div class="help">${groupOwner() ? 'Un correu per línia. Podran gestionar el grup com tu, però només tu pots canviar aquesta llista i esborrar el grup.' : 'Només el professor que ha creat el grup pot canviar aquesta llista.'}</div><textarea id="profsTa" rows="3" placeholder="nom.cognom@institut.cat" ${groupOwner() ? '' : 'disabled'}>${esc((G.profs || []).join('\n'))}</textarea></div>${groupOwner() && !ME.adm ? '<p class="small" style="margin:10px 0 0">Has de faltar uns dies i encara no saps qui et substituirà? <a href="#substituts">Crea un codi de substitució</a>.</p>' : ''}`))
     + card('Esborrar el grup', pad(`<p class="small muted">Esborra ara mateix el grup i tota la feina dels equips. No es pot desfer.</p><div id="gDelBox"></div>${groupOwner() ? '<button type="button" class="btn ghost small" id="gDel">Esborrar aquest grup</button>' : '<p class="small muted">Només el professor que ha creat el grup el pot esborrar.</p>'}`));
 }
 /* ---------- Gestiona l'alumnat: enllaç per al Classroom, alumnes que han entrat i invitacions ---------- */

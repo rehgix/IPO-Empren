@@ -7,6 +7,7 @@ window.DB = {
  'groups/g1/members/s1': {email:'alu@biada.net', name:'Alu', team:'t1', joined:1},
  'profs/prof@biada.net': {email:'prof@biada.net'}
 };
+try{Object.assign(DB,JSON.parse(localStorage.getItem('mockDB')||'{}'))}catch(e){} // dades que una prova passa d'una sessió a l'altra
 window.WRITES=[];
 window.makeFB = function(){ const kids=(c)=>Object.keys(DB).filter(k=>k.startsWith(c+'/')&&!k.slice(c.length+1).includes('/')).map(k=>Object.assign({id:k.split('/').pop()},DB[k]));
  let U=null; try{U=JSON.parse(localStorage.getItem('mockUser')||'null')}catch(e){}

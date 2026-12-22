@@ -59,7 +59,7 @@ async function check(page, width, where) {
     // 2) Amb sessió (Firebase de mentida): tauler, configuració i còpies de seguretat
     const c = await open(browser, width, true);
     await c.page.addInitScript(() => { try { localStorage.setItem('ipoBk:prof@biada.net', JSON.stringify({ seen: true, on: false, ask: 2, askAt: Date.now() })); } catch (e) {} });
-    for (const [hash, name] of [['', 'tauler del professorat'], ['#config', 'configuració general'], ['#copies', 'còpies de seguretat'], ['#g=g1', 'grup amb sessió']]) {
+    for (const [hash, name] of [['', 'tauler del professorat'], ['#config', 'configuració general'], ['#copies', 'còpies de seguretat'], ['#substituts', 'substituts'], ['#codi=ABCDEFGHJKMN', 'fer servir un codi de substitució'], ['#g=g1', 'grup amb sessió']]) {
       c.st.where = name;
       await c.page.goto(ORIGIN + 'index.html' + hash); await c.page.waitForTimeout(1200);
       await check(c.page, width, name); pages++;
@@ -77,6 +77,29 @@ async function check(page, width, where) {
       await check(a.page, width, name); pages++;
       await a.page.close();
     }
+    // 4) Substitut: el professor crea un codi; un altre docent el fa servir i entra al grup com a docent; en caducar, ja no hi entra
+    { const a = await open(browser, width, true); a.st.where = 'substitució';
+      await a.page.addInitScript(() => { try { localStorage.setItem('ipoBk:prof@biada.net', JSON.stringify({ seen: true, on: false, ask: 2, askAt: Date.now() })); } catch (e) {} });
+      const obre = async (u, h) => { await a.page.goto(ORIGIN + 'lib/qrcode.js'); await a.page.evaluate(([u, db]) => { localStorage.setItem('mockUser', JSON.stringify(u)); localStorage.setItem('mockDB', db); }, [u, db]); await a.page.goto(ORIGIN + 'index.html' + h); await a.page.waitForTimeout(1500); };
+      let db = '{}'; const desa = async () => { db = await a.page.evaluate(() => JSON.stringify(DB)); };
+      const P = { uid: 'u1', email: 'prof@biada.net', name: 'Sergi Prova' }, S = { uid: 'u7', email: 'subst@biada.net', name: 'Berta Substituta' };
+      await obre(P, '#substituts');
+      await a.page.evaluate(() => { const d = new Date(Date.now() + 5 * 864e5); document.querySelector('#sbT').value = d.toISOString().slice(0, 10); document.querySelector('#scGo').click(); }); await a.page.waitForTimeout(600); if (process.env.SHOT) await a.page.screenshot({ path: `${process.env.SHOT}/codi-${width}.png`, fullPage: true });
+      await check(a.page, width, 'codi creat'); pages++;
+      const code = await a.page.evaluate(() => (Object.keys(DB).find(k => k.startsWith('subs/')) || '').slice(5));
+      if (!/^[A-Z2-9]{12}$/.test(code)) fail(`${width}px substitució`, 'no s\'ha creat el codi');
+      await desa(); await obre(S, '#codi=' + code); await a.page.click('#sbGo'); await a.page.waitForTimeout(1200);
+      if (process.env.SHOT) await a.page.screenshot({ path: `${process.env.SHOT}/tauler-${width}.png` });
+      await check(a.page, width, 'tauler del substitut'); pages++;
+      if (!(await a.page.$('.gcard[data-gid="g1"]'))) fail(`${width}px substitució`, 'el grup no surt al tauler del substitut');
+      await desa(); await obre(S, '#g=g1'); const r = await a.page.evaluate(() => ({ prof: document.body.classList.contains('is-prof'), bar: /Substitució/.test(document.querySelector('#tbGrp').innerText), profs: DB['groups/g1'].profs.join() }));
+      if (!r.prof || !r.bar) fail(`${width}px substitució`, 'el substitut no entra al grup com a docent');
+      if (r.profs !== 'prof@biada.net') fail(`${width}px substitució`, 'el substitut ha quedat a la llista de professors: ' + r.profs);
+      if (process.env.SHOT) await a.page.screenshot({ path: `${process.env.SHOT}/grup-${width}.png` });
+      await check(a.page, width, 'grup del substitut'); pages++;
+      await a.page.evaluate(c => { DB['subs/' + c].to = Date.now() - 1; }, code); await desa(); await obre(S, '#g=g1');
+      if (!/ha acabat/.test(await a.page.evaluate(() => document.querySelector('#view').innerText))) fail(`${width}px substitució`, 'un codi caducat encara deixa entrar');
+      await a.page.close(); }
   }
   await browser.close();
   if (fails.length) { console.error(`\nREVISIÓ FALLADA: ${fails.length} problemes\n` + [...new Set(fails)].slice(0, 40).map(f => ' ✗ ' + f).join('\n')); process.exit(1); }
