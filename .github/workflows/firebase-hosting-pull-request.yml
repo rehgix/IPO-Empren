@@ -16,7 +16,7 @@ jobs:
       # Revisió automàtica: obre totes les pàgines i, si troba cap error, atura la publicació
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Revisió automàtica de la web
         run: |
           npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.63.0
